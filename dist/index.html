@@ -10,8 +10,8 @@
   <meta property="og:type" content="website">
   <title>Foundation Models & AI Agents · HUST</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=academic-1">
-  <link rel="stylesheet" href="styles.css?v=academic-4">
-  <script type="module" src="app.js?v=academic-6"></script>
+  <link rel="stylesheet" href="styles.css?v=academic-5">
+  <script type="module" src="app.js?v=academic-7"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -30,12 +30,21 @@
       <p class="course-subtitle">2025 AI Large Model Experimental Class · Second year · Spring 2027</p>
       <div class="overview-grid">
         <div>
-          <p>Study the principles behind models that process language and images, then build an agent that uses models, tools, and evidence to complete a task.</p>
-          <p>Start with neural-network foundations and PyTorch, then study Transformers, language and vision models, and LLM agents. Four individual exercises prepare you for a concentrated two-week team project after the core lectures.</p>
+          <p>Learn how Transformers process language and images, then build an agent that uses tools and evidence to complete a task. Four individual exercises prepare you for the team project.</p>
+          <div class="lecture-schedule" id="schedule">
+            <h2>Lecture schedule <span>Weeks 1–8 · Wuhan time (UTC+8)</span></h2>
+            <table aria-label="Weekly lecture times in Wuhan">
+              <tbody>
+                <tr><th scope="row">Tuesday</th><td><time>14:00</time>–<time>15:35</time></td><td>Periods 5–6</td></tr>
+                <tr><th scope="row">Friday</th><td><time>10:10</time>–<time>11:50</time></td><td>Periods 3–4</td></tr>
+              </tbody>
+            </table>
+            <p class="lecture-room">Room 212, East Building 12</p>
+          </div>
         </div>
         <dl class="course-information">
-          <div><dt>Theory course</dt><dd>32 hours · 2 credits</dd></div>
-          <div><dt>Project course</dt><dd>2 weeks · 2 credits</dd></div>
+          <div><dt>Theory · SSE0017</dt><dd>Weeks 1–8 · 32 hours · 2 credits</dd></div>
+          <div><dt>Project · SSE0018</dt><dd>Weeks 9–16 · 32 hours · 2 credits</dd></div>
           <div><dt>Prerequisites</dt><dd>Python, linear algebra, and basic probability</dd></div>
           <div><dt>Team size</dt><dd>3 students</dd></div>
         </dl>
@@ -66,7 +75,7 @@
     </section>
 
     <section id="syllabus" class="section" aria-labelledby="syllabus-title">
-      <div class="section-heading"><h2 id="syllabus-title">Syllabus: theory and practice</h2><span class="section-note">16 lessons · 2 hours each</span></div>
+      <div class="section-heading"><h2 id="syllabus-title">Syllabus: theory and practice</h2><span class="section-note">16 lessons · 2 periods each</span></div>
       <p>Read across each row to connect a concept with its practical task. Select a lesson title for objectives, evidence to submit, and readings.</p>
       <div class="syllabus-toolbar"><div class="filter-group" role="group" aria-label="Filter lessons by topic"><button class="filter active" data-filter="all" aria-pressed="true">All lessons</button><button class="filter" data-filter="foundations" aria-pressed="false">Foundations</button><button class="filter" data-filter="transformer" aria-pressed="false">Transformers</button><button class="filter" data-filter="models" aria-pressed="false">Language &amp; vision</button><button class="filter" data-filter="agents" aria-pressed="false">LLM agents</button><button class="filter" data-filter="integration" aria-pressed="false">Integration</button></div><p id="lesson-count" class="section-note" aria-live="polite">16 lessons · 32 teaching hours</p></div>
       <table class="syllabus-table"><caption class="sr-only">Theory lessons and the corresponding practical work</caption><thead><tr><th scope="col">Lesson</th><th scope="col">Theory</th><th scope="col">Project preparation</th></tr></thead><tbody id="lesson-grid"></tbody></table>
@@ -74,13 +83,13 @@
       <p class="section-note syllabus-note" id="teaching-allocation">Foundations 4h · Transformers 10h · Language, vision &amp; multimodal 8h · LLM agents 8h · Integration 2h.</p>
       <p class="section-note syllabus-note">Core work emphasizes calculations, tensor shapes, implementation, and observable results. Lengthy derivations, diffusion training, and advanced adaptation are optional extensions.</p>
       <details class="course-plan">
-        <summary>Preparation and two-week course design</summary>
+        <summary>Preparation and course design</summary>
         <h3>Four individual preparation exercises</h3>
         <p>Complete these during the theory course. The tasks in the lesson table are steps within these four submissions, not sixteen separate assignments.</p>
         <ul id="preparation-list"></ul>
         <h3>Common requirements, different applications</h3>
         <ul id="course-design-requirements"></ul>
-        <h3>Two-week sequence after the core lectures</h3>
+        <h3>Project schedule · Weeks 9–16</h3>
         <ol id="course-design-schedule"></ol>
         <p>Preparation exercises count toward the theory grade. The project grade assesses application-specific integration, evaluation, reproducibility, and individual understanding; reused preparation work is not graded twice.</p>
       </details>
@@ -89,12 +98,14 @@
     <section id="assessment" class="section" aria-labelledby="assessment-title">
       <div class="section-heading"><h2 id="assessment-title">Assessment</h2><span class="section-note">Separate grades for the two courses</span></div>
       <div class="assessment-grid">
-        <article><h3>Theory course</h3><table class="grade-table"><caption class="sr-only">Theory course grading</caption><tbody><tr><th scope="row">Four individual preparation exercises</th><td>30%</td></tr><tr><th scope="row">Short quizzes</th><td>20%</td></tr><tr><th scope="row">Individual open-book written exam</th><td>50%</td></tr></tbody></table></article>
+        <article>
+          <h3>Theory course</h3>
+          <p>Four individual exercises and short quizzes assess your understanding of attention, model design, and agent behavior. Grading weights are pending confirmation.</p>
+        </article>
         <article><h3>Project course</h3><table class="grade-table"><caption class="sr-only">Project course grading</caption><tbody><tr><th scope="row">System implementation</th><td>25%</td></tr><tr><th scope="row">Experiments &amp; failure analysis</th><td>25%</td></tr><tr><th scope="row">Engineering &amp; reproducibility</th><td>15%</td></tr><tr><th scope="row">Individual defense &amp; live modification</th><td>35%</td></tr></tbody></table></article>
       </div>
-      <p class="assessment-note"><strong>Theory exam:</strong> attention calculations, tensor shapes, code tracing, language–vision comparisons, and agent failure diagnosis. Course materials may be consulted; AI assistance is not permitted.</p>
       <p class="assessment-note"><strong>Project grading:</strong> implementation, evaluation, and reproducibility receive a shared team score (65%). Each student earns an individual score (35%) by explaining a design decision, diagnosing a failure, and making a small live code change without AI assistance.</p>
-      <p class="assessment-note"><strong>AI assistance:</strong> allowed in exercises and projects with disclosure of what it helped with and how the output was verified. Students remain responsible for their submissions. The final exam, individual defense, and live modification are completed without AI assistance.</p>
+      <p class="assessment-note"><strong>AI assistance:</strong> allowed in exercises and projects with disclosure of what it helped with and how the output was verified. Students remain responsible for their submissions. Complete the individual defense and live code changes without AI assistance.</p>
     </section>
 
     <section id="resources" class="section" aria-labelledby="resources-title">

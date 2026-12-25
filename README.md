@@ -5,7 +5,7 @@ A public course website for two connected courses at HUST's School of Software E
 - **Core Principles and Frontier Applications of Large Models**
 - **Large Models and AI Agents: Project Design**
 
-The courses serve the 2025 AI Large Model Experimental Class in spring 2027. Both run in the second-year spring semester: 32 theory hours (2 credits), followed by a concentrated two-week course-design project (2 credits). Teams have three students.
+The courses serve the 2025 AI Large Model Experimental Class in spring 2027. Theory (SSE0017) runs in weeks 1–8. Lectures meet on Tuesdays, 14:00–15:35 (periods 5–6), and Fridays, 10:10–11:50 (periods 3–4), in Room 212, East Building 12, Wuhan time (UTC+8). The project course (SSE0018) follows in weeks 9–16. Each course has 32 teaching hours and 2 credits. Teams have three students.
 
 ## Course design
 
@@ -13,9 +13,9 @@ The 16 lessons allocate 4 hours to neural networks and PyTorch, 10 to Transforme
 
 Each lesson connects objectives, practical work, evidence, and a specific use in course design. Four individual preparation exercises lead into a team project involving perception, retrieval, tool use, and evaluation. Teams choose different applications under common requirements. Required work uses laptops and teaching-provided language and vision APIs; no GPU is required.
 
-Theory grading is 30% individual exercises, 20% quizzes, and 50% an individual open-book written exam. Project grading is 25% implementation, 25% evaluation and failure analysis, 15% reproducibility, and 35% individual defense and live modification. Preparation work is not graded twice. AI assistance is allowed in exercises and projects with disclosure; the final exam, defense, and live modification are completed without it.
+Theory assessment consists of individual exercises and quizzes. The weights are pending confirmation. Project grading is 25% implementation, 25% evaluation and failure analysis, 15% reproducibility, and 35% individual defense and live modification. Preparation work is not graded twice. AI assistance is allowed in exercises and projects with disclosure. Students complete the defense and live code changes without AI assistance.
 
-The course structure and policies were settled in the teaching discussion on 29 October 2026. Assignment deadlines, exam duration, and API limits remain operational scheduling details. The full preparation notebooks, live API access, datasets, and capstone sandbox still need to be prepared; only the two detailed browser exercises are currently implemented.
+The lecture schedule follows the HUST course timetable dated 24 December 2026 and the [main campus class periods](https://sfl.hust.edu.cn/info/1074/8357.htm). Assignment deadlines and API limits remain open. The full preparation notebooks, live API access, datasets, and capstone sandbox still need to be prepared; only the two detailed browser exercises are currently implemented.
 
 ## Website
 

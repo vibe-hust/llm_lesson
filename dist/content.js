@@ -397,7 +397,7 @@ export const lessons = [
       "dit",
       "hf-llm"
     ],
-    "projectUse": "Bring the four preparation exercises into a two-week integration project. Diffusion and advanced adaptation are optional extensions."
+    "projectUse": "Use the four preparation exercises in your team project during weeks 9–16. Diffusion and advanced adaptation are optional extensions."
   }
 ].map(lesson => ({
   ...lesson,
@@ -453,29 +453,12 @@ export const projects = [
 ];
 
 export const milestones = [
-  [
-    "01",
-    "Define and establish a baseline",
-    "Choose the application, divide responsibilities, define acceptance criteria, and save baseline results."
-  ],
-  [
-    "02–03",
-    "Prepare evidence and tools",
-    "Adapt the retrieval and visual-inspection interfaces. Test each tool and preserve its sources."
-  ],
-  [
-    "04–06",
-    "Integrate the agent",
-    "Connect the controller, state, tools, and stop rules. Record end-to-end traces and handle failures."
-  ],
-  [
-    "07–09",
-    "Evaluate and reproduce",
-    "Compare with the baseline on the same cases, analyze failures and API usage, and verify reproduction instructions."
-  ],
-  [
-    "10",
-    "Demonstrate and defend",
-    "Present the shared system. Each student completes an individual defense and live code modification without AI assistance."
-  ]
+  [9, "Define the task", "Choose an application, divide responsibilities, define acceptance criteria, and save baseline results."],
+  [10, "Design the tools", "Choose the models and specify inputs, outputs, and errors for at least two tools."],
+  [11, "Test retrieval and vision", "Check the retrieved passages and image observations against their sources."],
+  [12, "Integrate the agent", "Connect the controller, state, and tools. Save a complete trace for one task."],
+  [13, "Handle failures", "Test stop rules and recovery when evidence is missing or a tool fails."],
+  [14, "Evaluate the system", "Compare the agent with the baseline on the same cases. Analyze failures and API usage."],
+  [15, "Reproduce the results", "Have a teammate follow the setup instructions and verify the reported results."],
+  [16, "Demonstrate and defend", "Present the shared system. Each student explains the design and makes a live code change without AI assistance."]
 ];

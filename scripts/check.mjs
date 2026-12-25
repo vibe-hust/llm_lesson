@@ -3,7 +3,7 @@ import { readFile, access, readdir } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { lessons, resources, tracks, projects, preparations } from '../dist/content.js';
+import { lessons, resources, tracks, projects, preparations, milestones } from '../dist/content.js';
 import { attentionWeights, attentionExamples } from '../dist/attention.js';
 import { ENABLE_PYTHON_EXERCISES } from '../dist/config.js';
 
@@ -72,6 +72,16 @@ for (const file of files.filter(file => file.endsWith('.js'))) {
   execFileSync(process.execPath, ['--check', file]);
 }
 const syllabus = await readFile(path.join(root, 'dist/syllabus.md'), 'utf8');
+const homepage = pages.get(path.join(dist, 'index.html')).html;
+const timetable = homepage.match(/id="schedule"[\s\S]*?<\/table>/)?.[0];
+assert.ok(timetable, 'Missing the lecture timetable');
+const sessions = [...timetable.matchAll(/<tr>(.*?)<\/tr>/gs)].map(row => row[1].replace(/<[^>]+>/g, ''));
+assert.deepEqual(sessions, ['Tuesday14:00–15:35Periods 5–6', 'Friday10:10–11:50Periods 3–4']);
+assert.equal(lessons.length, sessions.length * 8);
+assert.deepEqual(milestones.map(([week]) => week), [9, 10, 11, 12, 13, 14, 15, 16]);
+for (const label of ['14:00–15:35', '10:10–11:50', 'Room 212, East Building 12']) {
+  assert.ok(syllabus.includes(label), `Syllabus missing ${label}`);
+}
 for (const lesson of lessons) assert.ok(syllabus.includes(lesson.title), `Syllabus missing lesson ${lesson.id}`);
 execFileSync('python3', [path.join(root, 'scripts/check_exercises.py')], { stdio: 'inherit' });
 console.log(`Passed: 16 lessons, 32 hours, resource mappings, attention checks, ${pages.size} HTML pages and local links, JavaScript syntax, Python exercises, and syllabus completeness.`);

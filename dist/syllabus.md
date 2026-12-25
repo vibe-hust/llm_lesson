@@ -6,10 +6,19 @@ HUST School of Software Engineering · Spring 2027
 
 ## Two connected courses
 
-1. **Core Principles and Frontier Applications of Large Models:** 32 teaching hours, 2 credits.
-2. **Large Models and AI Agents: Project Design:** two concentrated weeks after the core lectures, 2 credits, teams of three.
+1. **Core Principles and Frontier Applications of Large Models (SSE0017):** weeks 1–8, 32 teaching hours, 2 credits.
+2. **Large Models and AI Agents: Project Design (SSE0018):** weeks 9–16, 32 teaching hours, 2 credits, teams of three.
 
 Both courses run in spring 2027. Students choose different applications under common project requirements and assessment criteria.
+
+## Lecture schedule
+
+Weeks 1–8 · Room 212, East Building 12 · Wuhan time (UTC+8)
+
+| Day | Time | Periods |
+| --- | --- | --- |
+| Tuesday | 14:00–15:35 | 5–6 |
+| Friday | 10:10–11:50 | 3–4 |
 
 ## Starting point and required depth
 
@@ -401,7 +410,7 @@ Architecture synthesis and selected examples of diffusion, efficient adaptation,
 
 **Preparation exercise:** Integration
 
-**Connection to course design:** Bring the four preparation exercises into a two-week integration project. Diffusion and advanced adaptation are optional extensions.
+**Connection to course design:** Use the four preparation exercises in your team project during weeks 9–16. Diffusion and advanced adaptation are optional extensions.
 
 **Reading:** [Denoising Diffusion Probabilistic Models](https://arxiv.org/abs/2006.11239); [Scalable Diffusion Models with Transformers](https://arxiv.org/abs/2212.09748); [LLM Course](https://huggingface.co/learn/llm-course/chapter1/1).
 
@@ -456,23 +465,24 @@ Inspect a technical diagram, retrieve related course material, and explain its c
 
 **Theory connection:** Visual question answering, grounding, retrieval, and evaluation.
 
-## Two-week course-design sequence
+## Project schedule · Weeks 9–16
 
-The concentrated project follows the core lectures and individual preparation exercises.
+The team project follows the core lectures and individual preparation exercises.
 
-- **Day 01: Define and establish a baseline.** Choose the application, divide responsibilities, define acceptance criteria, and save baseline results.
-- **Day 02–03: Prepare evidence and tools.** Adapt the retrieval and visual-inspection interfaces. Test each tool and preserve its sources.
-- **Day 04–06: Integrate the agent.** Connect the controller, state, tools, and stop rules. Record end-to-end traces and handle failures.
-- **Day 07–09: Evaluate and reproduce.** Compare with the baseline on the same cases, analyze failures and API usage, and verify reproduction instructions.
-- **Day 10: Demonstrate and defend.** Present the shared system. Each student completes an individual defense and live code modification without AI assistance.
+- **Week 9 · Define the task.** Choose an application, divide responsibilities, define acceptance criteria, and save baseline results.
+- **Week 10 · Design the tools.** Choose the models and specify inputs, outputs, and errors for at least two tools.
+- **Week 11 · Test retrieval and vision.** Check the retrieved passages and image observations against their sources.
+- **Week 12 · Integrate the agent.** Connect the controller, state, and tools. Save a complete trace for one task.
+- **Week 13 · Handle failures.** Test stop rules and recovery when evidence is missing or a tool fails.
+- **Week 14 · Evaluate the system.** Compare the agent with the baseline on the same cases. Analyze failures and API usage.
+- **Week 15 · Reproduce the results.** Have a teammate follow the setup instructions and verify the reported results.
+- **Week 16 · Demonstrate and defend.** Present the shared system. Each student explains the design and makes a live code change without AI assistance.
 
 ## Assessment
 
 The two courses receive separate grades. Preparation exercises assess individual implementation and experimental evidence. Project assessment covers application-specific integration, evaluation, reproducibility, and individual understanding; reused preparation work is not graded twice.
 
-**Theory course:** four individual preparation exercises 30%; short quizzes 20%; individual open-book written exam 50%.
-
-The written exam covers attention calculations, tensor shapes, code tracing, language–vision comparisons, and agent failure diagnosis. Course materials may be consulted; AI assistance is not permitted.
+**Theory course:** four individual preparation exercises and short quizzes. Grading weights are pending confirmation.
 
 **Project course:** system implementation 25%; evaluation and failure analysis 25%; engineering and reproducibility 15%; individual defense and live modification 35%.
 
@@ -484,11 +494,11 @@ Implementation is assessed against the stated task, tool contracts, state, and s
 
 AI assistance is allowed in individual exercises and team projects with disclosure. State what it helped with, which parts of the submission it affected, and how its output was verified. Students remain responsible for the correctness and evidence of their submissions.
 
-The final exam, individual defense, and live code modification are completed without AI assistance.
+Complete the individual defense and live code changes without AI assistance.
 
 ## Teaching preparation
 
-Before teaching, prepare the CPU environment, starter notebooks, small datasets, pretrained embeddings, language and vision API access, tool interfaces, and evaluation cases. Publish assignment deadlines, the exam duration, and API usage limits with the teaching schedule.
+Before teaching, prepare the CPU environment, starter notebooks, small datasets, pretrained embeddings, language and vision API access, tool interfaces, and evaluation cases. Publish assignment deadlines and API usage limits with the teaching schedule.
 
 The website currently includes the attention calculator, scripted agent walkthrough, and detailed Transformer and agent study guides with runnable Python exercises. The full preparation notebooks, live API access, task datasets, and capstone sandbox still need to be prepared for delivery.
 

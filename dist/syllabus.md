@@ -26,7 +26,7 @@ Weeks 1–8 · Room 212, East Building 12 · Wuhan time (UTC+8)
 
 Students know Python and have studied programming, data structures, calculus, linear algebra, probability, and introductory AI. Prior neural-network training or PyTorch experience is not assumed. The first four hours introduce losses, gradients, automatic differentiation, tensor shapes, and a training loop.
 
-The required level is understand and implement: calculate attention, trace tensor dimensions, explain training objectives, and implement core components. Use automatic differentiation for training. Lengthy mathematical derivations, diffusion training, and advanced adaptation are optional extensions.
+The required level is understand and implement: calculate attention, trace tensor dimensions, explain training objectives, and implement core components. Use automatic differentiation for training. Students score an autoregressive sequence and work through one diffusion step. Training a full diffusion model and lengthy mathematical derivations are optional.
 
 ## Computing resources
 
@@ -34,19 +34,20 @@ Required work runs on student laptops with teaching-provided language and vision
 
 ## Learning outcomes
 
-Students will calculate and implement attention; assemble a small Transformer block; compare language, vision, retrieval, and visual question-answering systems; build a bounded agent with tools and state; and evaluate its outputs, evidence, failures, and resource use. Each student will explain the complete workflow and modify part of the implementation.
+Students will implement attention and assemble a Transformer block. They will distinguish pre-training, scaling, prompting and alignment, compare AR generation with diffusion, and measure how inference budgets affect reasoning. They will connect image and text retrieval to a bounded agent and evaluate its decisions against evidence. Each student will explain the complete workflow and modify part of the implementation.
 
 ## Teaching allocation
 
 - Neural networks & PyTorch: 4 hours.
-- Transformers: 10 hours.
-- Language, vision & multimodal: 8 hours.
+- Transformers & AR: 8 hours.
+- Training & alignment: 4 hours.
+- Vision & diffusion: 4 hours.
+- Reasoning & inference: 4 hours.
 - LLM agents: 8 hours.
-- Integration & frontiers: 2 hours.
 
 ## Lesson sequence
 
-Sixteen lessons of two teaching hours each. Each practical task contributes to one of four individual preparation exercises, rather than creating a separate assignment for every lesson. The final lesson connects the course to the team project and selected frontier examples.
+Sixteen lessons of two teaching hours each. Each practical task contributes to one of four individual preparation exercises, rather than creating a separate assignment for every lesson. The final lesson turns a failed evaluation into a test for the team project.
 
 ### 01. How a neural network learns
 
@@ -81,6 +82,8 @@ Neural networks & PyTorch · 2 hours
 
 Trace a batch through a PyTorch training loop. Track tensor shapes and see how autograd computes gradients.
 
+Builds on lessons 1.
+
 **Essential idea:** PyTorch records operations so gradients can be computed automatically. A training loop updates parameters; an evaluation loop measures predictions without updating them.
 
 **Learning objectives:**
@@ -98,364 +101,396 @@ Trace a batch through a PyTorch training loop. Track tensor shapes and see how a
 
 **Reading:** [Learn the Basics](https://docs.pytorch.org/tutorials/beginner/basics/intro.html).
 
-### 03. Text and images become vectors
+### 03. Tokens, patches and self-attention
 
 Week 2 · Tuesday, Mar 2, 2027 · 14:00–15:35 · Periods 5–6
 
-Transformers · 2 hours
+Transformers & AR · 2 hours
 
-Compare text tokens with image patches. See how vocabulary and patch size change the length of an embedding sequence.
+Turn words and image patches into vectors, add position information and use queries, keys and values to mix information across positions.
 
-**Essential idea:** A text token and an image patch have different meanings, but both can be represented as a vector in a sequence.
+Builds on lessons 2.
+
+**Essential idea:** Each token or image patch becomes a vector. Add a position signal to distinguish different orders. Compute scaled query–key scores and use softmax to form a weighted sum of values.
 
 **Learning objectives:**
 
-- Trace text through tokenization and embedding.
-- Split an image into patches and calculate the resulting sequence length.
+- Calculate the sequence length for two image patch sizes.
+- Work out one row of scaled dot-product attention by hand.
 
-**Practice:** Inspect tokens for Chinese, English, and code. Patchify a small image and compare two patch sizes.
+**Practice:** Tokenize a short sentence, split an image into patches and check one attention row in Python.
 
-**Evidence:** A diagram with tensor dimensions and a comparison of sequence lengths.
+**Evidence:** An annotated shape diagram and a hand calculation that agrees with the program.
 
 **Preparation exercise:** A · Foundations and attention
 
-**Connection to course design:** Choose document chunks and image inputs with an explicit account of context length and information loss.
+**Connection to course design:** Estimate how many text tokens and image patches a request needs.
 
-**Reading:** [LLM Course](https://huggingface.co/learn/llm-course/chapter1/1); [An Image is Worth 16×16 Words](https://arxiv.org/abs/2010.11929).
+**Reading:** [Attention Is All You Need](https://arxiv.org/abs/1706.03762); [An Image is Worth 16×16 Words](https://arxiv.org/abs/2010.11929); [LLM Course](https://huggingface.co/learn/llm-course/chapter1/1).
 
-### 04. Attention, one operation at a time
+### 04. Build a Transformer block
 
 Week 2 · Friday, Mar 5, 2027 · 10:10–11:50 · Periods 3–4
 
-Transformers · 2 hours
+Transformers & AR · 2 hours
 
-Compute query–key scores, scale them and apply softmax. Use the resulting weights to mix value vectors.
+Trace a causal mask, multiple attention heads, residual connections, normalization and a feed-forward layer through one block.
 
-**Essential idea:** Attention computes a weighted combination of value vectors. The weights depend on comparisons between a query and the keys.
+Builds on lessons 3.
+
+**Essential idea:** Each head mixes information across allowed positions. A feed-forward network transforms each position separately. Residual paths keep the input available to later layers. A causal mask blocks attention to future positions.
 
 **Learning objectives:**
 
-- Calculate attention on a small numerical example.
-- Track the dimensions of Q, K, V, and the attention matrix.
+- Trace the shapes through head splitting and concatenation.
+- Explain and test why later tokens cannot change earlier outputs under a causal mask.
 
-**Practice:** Implement scaled dot-product attention and compare your output with a supplied reference.
+**Practice:** Complete a small PyTorch block. Replace the last token and compare earlier outputs with the mask on and off.
 
-**Evidence:** A correct numerical example and a working attention function.
+**Evidence:** The two attention matrices, a shape trace and a test for future-token leakage.
 
 **Preparation exercise:** A · Foundations and attention
 
-**Connection to course design:** Explain how a model combines context; use task tests rather than attention weights alone to judge evidence support.
+**Connection to course design:** Reuse the tested block for language and vision. Keep the visibility test as a regression check.
 
-**Reading:** [Attention Is All You Need](https://arxiv.org/abs/1706.03762).
+**Reading:** [Attention Is All You Need](https://arxiv.org/abs/1706.03762); [Learn the Basics](https://docs.pytorch.org/tutorials/beginner/basics/intro.html).
 
-### 05. Masks and multiple heads
+### 05. Autoregressive (AR) models
 
 Week 3 · Tuesday, Mar 9, 2027 · 14:00–15:35 · Periods 5–6
 
-Transformers · 2 hours
+Transformers & AR · 2 hours
 
-Trace which tokens a causal mask hides. Compare attention heads and see how cross-attention links two sequences.
+Factor a sequence into next-token probabilities. Train on shifted targets with a causal mask, then generate one token at a time.
 
-**Essential idea:** A mask controls which positions can contribute. Multiple heads apply different learned projections before their outputs are combined.
+Builds on lessons 4.
+
+**Essential idea:** For three tokens A, B and C, the joint probability is P(A) × P(B | A) × P(C | A, B). During training the correct prefixes are available in parallel. During sampling the model feeds each generated token back into the next prediction.
 
 **Learning objectives:**
 
-- Explain causal versus bidirectional attention.
-- Distinguish self-attention from cross-attention.
+- Construct shifted inputs and targets, including the end token.
+- Compute sequence probability and explain next-token cross-entropy.
+- Distinguish greedy decoding from temperature sampling.
 
-**Practice:** Change future tokens and verify that earlier causal outputs stay unchanged. Inspect two attention heads.
+**Practice:** Score a three-token sequence by hand. Add a vocabulary head to the block and compare two decoding settings on the same prefix.
 
-**Evidence:** A masking check and a diagram of multi-head attention dimensions.
+**Evidence:** One probability calculation, the target shift and two continuations from a tiny language model.
 
-**Preparation exercise:** A · Foundations and attention
+**Preparation exercise:** B · One block, text and images
 
-**Connection to course design:** Distinguish the model’s causal visibility from the controller’s record of actions and observations.
+**Connection to course design:** Choose a decoding policy and an output limit for tool arguments.
 
-**Reading:** [Attention Is All You Need](https://arxiv.org/abs/1706.03762).
+**Reading:** [Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165); [Attention Is All You Need](https://arxiv.org/abs/1706.03762).
 
-### 06. Build a Transformer block
+### 06. Pre-training and scaling laws
 
 Week 3 · Friday, Mar 12, 2027 · 10:10–11:50 · Periods 3–4
 
-Transformers · 2 hours
+Training & alignment · 2 hours
 
-Connect attention and feed-forward layers with residual paths and normalization. Trace how an induction head can predict m after z in ‘z m r … z’.
+Follow text from cleaning and deduplication to next-token training. Compare model size and training tokens at a fixed compute budget.
 
-**Essential idea:** A Transformer block combines communication between positions with transformations applied to each position.
+Builds on lessons 5.
+
+**Essential idea:** Pre-training turns unlabeled sequences into targets by shifting the tokens. A scaling law is an empirical relationship measured over a range of runs. Under a fixed compute budget, increasing parameter count can leave fewer tokens to train on.
 
 **Learning objectives:**
 
-- Assemble a block from attention and feed-forward components.
-- Explain the purpose of residual paths and normalization.
+- Separate training and validation examples before checking loss.
+- Read a fixed-compute curve and explain the trade-off between parameter count and token count.
 
-**Practice:** Implement attention and feed-forward components inside a supplied PyTorch block. For homework, use the released Python-model weights from Takehi et al. to reproduce the copying-head result in Figure 1.
+**Practice:** Find a duplicate across two data splits. Use a published curve to choose between two training runs with comparable compute.
 
-**Evidence:** A runnable block, an annotated forward-pass diagram, and a table comparing your predicted copying heads with the authors’ behavioral scores.
+**Evidence:** A marked validation example and a short justification based on the curve, including one limit of extrapolation.
 
 **Preparation exercise:** B · One block, text and images
 
-**Connection to course design:** Explain the model architecture used by the system and distinguish it from the agent controller.
+**Connection to course design:** Check for overlap between development and evaluation data before comparing model sizes.
 
-**Reading:** [Attention Is All You Need](https://arxiv.org/abs/1706.03762); [Learn the Basics](https://docs.pytorch.org/tutorials/beginner/basics/intro.html); [In-context Learning and Induction Heads](https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html#definition-of-induction-heads); [A Mathematical Framework for Transformer Circuits](https://transformer-circuits.pub/2021/framework/index.html#induction-heads); [Sparks of Weight-Space Programming](https://rikiyat.github.io/blog/weight-space-programming/).
+**Reading:** [Training Compute-Optimal Large Language Models](https://arxiv.org/abs/2203.15556); [Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165).
 
-### 07. Positions, depth, and computation
+### 07. In-context learning and induction heads
 
 Week 4 · Tuesday, Mar 16, 2027 · 14:00–15:35 · Periods 5–6
 
-Transformers · 2 hours
+Transformers & AR · 2 hours
 
-See how position encodings represent word order. Work out why doubling sequence length quadruples the number of attention scores per head.
+Keep the pretrained weights fixed and change the prompt. Trace why “z m r … z” can favor m while “z k r … z” can favor k.
 
-**Essential idea:** Models need a way to represent position. Increasing sequence length also increases the size of a full attention matrix.
+Builds on lessons 5, 6.
+
+**Essential idea:** In a simple induction circuit a previous-token head leaves information about the earlier z at its successor. A later head attends to that successor and can promote it as the next token. This explains one copying pattern, not every form of in-context learning.
 
 **Learning objectives:**
 
-- Explain why positional information is needed.
-- Compare attention-matrix sizes for different sequence lengths.
+- Distinguish changing a prompt from updating weights.
+- Trace the earlier successor and design a control without a repeated prefix.
 
-**Practice:** Inspect a supplied positional encoding and measure attention-matrix size as token count changes.
+**Practice:** Compare the two prompts. For exercise B, reproduce the Python-model row of Figure 1 in the weight-space study.
 
-**Evidence:** A position experiment and a small cost table with explicit assumptions.
+**Evidence:** Compare the candidate heads predicted from weights with the authors’ measured copying scores. Explain one mismatch or agreement.
 
 **Preparation exercise:** B · One block, text and images
 
-**Connection to course design:** Set context and input-size limits and record their effects on API usage and task results.
+**Connection to course design:** Test whether demonstrations change tool choices while the model stays fixed.
 
-**Reading:** [Attention Is All You Need](https://arxiv.org/abs/1706.03762); [An Image is Worth 16×16 Words](https://arxiv.org/abs/2010.11929).
+**Reading:** [In-context Learning and Induction Heads](https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html#definition-of-induction-heads); [A Mathematical Framework for Transformer Circuits](https://transformer-circuits.pub/2021/framework/index.html#induction-heads); [Sparks of Weight-Space Programming](https://rikiyat.github.io/blog/weight-space-programming/); [Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165).
 
-### 08. A Transformer that writes
+### 08. Post-training and alignment
 
 Week 4 · Friday, Mar 19, 2027 · 10:10–11:50 · Periods 3–4
 
-Language, vision & multimodal · 2 hours
+Training & alignment · 2 hours
 
-Shift a sequence to create next-token targets. Compare how greedy decoding and temperature sampling choose the next token.
+Compare supervised fine-tuning (SFT) on demonstrations with learning from preference pairs. Follow one request from a base model to an instruction-tuned assistant.
 
-**Essential idea:** A language model predicts a distribution over the next token. Generation repeatedly feeds the growing sequence back into the model.
+Builds on lessons 6, 7.
+
+**Essential idea:** SFT fits example responses. A common reinforcement learning from human feedback (RLHF) pipeline learns a reward model from rankings and optimizes a policy. Direct preference optimization (DPO) instead trains from preferred and rejected responses relative to a reference model.
 
 **Learning objectives:**
 
-- Construct correctly shifted next-token targets.
-- Explain how sampling temperature changes a probability distribution.
+- Identify which parts of an example are the instruction and the target.
+- Separate instruction following, factual accuracy and user preference.
 
-**Practice:** Add a language-model head to your block and run a supplied tiny CPU training experiment. Compare sampling settings.
+**Practice:** Write one demonstration and one preference pair. Score two responses separately for format and factual correctness.
 
-**Evidence:** Held-out prediction loss, generation examples, and a clear account of limitations.
+**Evidence:** A labeled example pair and a case where an answer follows the requested format but gives an incorrect result.
 
 **Preparation exercise:** B · One block, text and images
 
-**Connection to course design:** Choose generation settings and validate structured model outputs before executing tool calls.
+**Connection to course design:** Check structured tool arguments in code even when a model follows the requested format.
 
-**Reading:** [LLM Course](https://huggingface.co/learn/llm-course/chapter1/1); [Attention Is All You Need](https://arxiv.org/abs/1706.03762).
+**Reading:** [Training language models to follow instructions with human feedback](https://arxiv.org/abs/2203.02155); [Direct Preference Optimization](https://arxiv.org/abs/2305.18290).
 
-### 09. A Transformer that sees
+### 09. Vision Transformers and CLIP
 
 Week 5 · Tuesday, Mar 23, 2027 · 14:00–15:35 · Periods 5–6
 
-Language, vision & multimodal · 2 hours
+Vision & diffusion · 2 hours
 
-Follow an image from patches to a class prediction. Identify which parts of a language Transformer a Vision Transformer can reuse.
+Use image patches for classification, then match images and captions with CLIP. Compare ranking a caption with generating an answer about the image.
 
-**Essential idea:** A Vision Transformer processes image patches as a sequence. Its output head and learning target determine the task.
+Builds on lessons 3, 4, 6.
+
+**Essential idea:** A ViT can pool patch representations to predict a class. CLIP aligns image and text encoders by increasing agreement for matched pairs relative to other pairs. Similarity can rank captions or images.
 
 **Learning objectives:**
 
-- Trace a patch sequence through a visual Transformer.
-- Compare image classification with causal text generation.
+- Compare input shapes, masks and output heads for a language model and a ViT.
+- Explain why a high similarity score can still yield a wrong match.
+- Distinguish a retrieval score from a generated answer to an image question.
 
-**Practice:** Add patch embeddings and a classification head to the shared block. Use a supplied tiny CPU dataset and training loop.
+**Practice:** Add a classifier to the shared block. Rank captions using supplied embeddings and inspect a hard negative.
 
-**Evidence:** Held-out accuracy, error examples, and a text-versus-image architecture comparison.
+**Evidence:** A small image classification run and a comparison with the autoregressive model. Keep the retrieval results for exercise C.
 
 **Preparation exercise:** B · One block, text and images
 
-**Connection to course design:** Explain the visual model’s inputs and limitations; use a provided vision API for the project rather than relying on the tiny teaching model.
+**Connection to course design:** Choose an image encoder and inspect what the top retrieved match actually supports.
 
-**Reading:** [An Image is Worth 16×16 Words](https://arxiv.org/abs/2010.11929).
+**Reading:** [An Image is Worth 16×16 Words](https://arxiv.org/abs/2010.11929); [Learning Transferable Visual Models](https://arxiv.org/abs/2103.00020); [DINOv2](https://arxiv.org/abs/2304.07193); [Visual Instruction Tuning](https://arxiv.org/abs/2304.08485).
 
-### 10. Align images and text
+### 10. Diffusion models and DiT
 
 Week 5 · Friday, Mar 26, 2027 · 10:10–11:50 · Periods 3–4
 
-Language, vision & multimodal · 2 hours
+Vision & diffusion · 2 hours
 
-Learn how contrastive training brings matching captions and images closer together. Use cosine similarity to rank images for a query.
+Add Gaussian noise at a chosen timestep, learn to predict that noise and sample by repeated denoising. Compare a Diffusion Transformer (DiT) with an AR decoder.
 
-**Essential idea:** An image encoder and a text encoder can learn comparable representations. Similarity supports retrieval, while retrieval quality must be checked on labeled queries.
+Builds on lessons 5, 9.
+
+**Essential idea:** In a noise-prediction diffusion model, the training input mixes a clean sample with noise. The denoiser receives the noisy sample and its timestep. During generation a sampler uses these predictions to move from noise toward a clean sample. DiT processes noisy latent patches with a Transformer.
 
 **Learning objectives:**
 
-- Explain matched and mismatched image–text pairs in contrastive learning.
-- Measure whether relevant items appear in the retrieved results.
+- Compute a noisy value and recover a clean estimate from predicted noise.
+- Distinguish one training example from a full reverse sampling trajectory.
+- Compare the training targets and generation order of AR and diffusion models.
 
-**Practice:** Build image–text retrieval using supplied pretrained embeddings. Compare retrieval settings on a small labeled query set.
+**Practice:** Perturb a noise estimate in Python. Compare the resulting reconstruction error with the effect of changing one AR probability.
 
-**Evidence:** Retrieval results, recall at a stated cutoff, and examples of misleading matches.
+**Evidence:** A worked noising step and a two-row comparison of inputs, training targets and sampling. No image model training is required.
 
-**Preparation exercise:** C · Retrieve and inspect visual evidence
+**Preparation exercise:** C · Visual evidence and inference
 
-**Connection to course design:** Reuse the retrieval interface and evaluation method when building an evidence lookup tool.
+**Connection to course design:** Label generated illustrations separately from observed images when checking evidence.
 
-**Reading:** [Learning Transferable Visual Models](https://arxiv.org/abs/2103.00020).
+**Reading:** [Denoising Diffusion Probabilistic Models](https://arxiv.org/abs/2006.11239); [Scalable Diffusion Models with Transformers](https://arxiv.org/abs/2212.09748).
 
-### 11. Ask a model about an image
+### 11. Inference and efficiency
 
 Week 6 · Tuesday, Mar 30, 2027 · 14:00–15:35 · Periods 5–6
 
-Language, vision & multimodal · 2 hours
+Reasoning & inference · 2 hours
 
-Trace how visual features reach a language model. Separate claims supported by the image from details the model inferred.
+Separate prompt processing (prefill) from token-by-token decoding. Estimate weight memory, KV cache size and the effect of quantization.
 
-**Essential idea:** A vision–language model generates an answer from an image and text. Its answer may contain claims that are not supported by the visible evidence.
+Builds on lessons 5, 9.
+
+**Essential idea:** Prefill builds keys and values for the prompt. Decoding reuses those entries and appends new ones. The cache grows with sequence length. Lower precision reduces weight storage, but latency and answer quality still require measurement.
 
 **Learning objectives:**
 
-- Trace an image and question through a vision–language architecture.
-- Identify supported, unsupported, and uncertain claims in an answer.
+- Calculate raw weight storage from parameter count and bit width.
+- Distinguish time to first token from the time per later token.
+- Explain which calculations a KV cache avoids and what it stores.
 
-**Practice:** Use the teaching-provided vision API on a small set of image questions, including ambiguous images and missing information.
+**Practice:** Estimate storage for 7B weights at 16 and 8 bits. Use the same image question with short and long prompts to measure first-token latency and decoding rate.
 
-**Evidence:** An annotated answer set, a grounding error analysis, and recorded API usage.
+**Evidence:** Two memory estimates with units and a timing comparison that names the device or service used.
 
-**Preparation exercise:** C · Retrieve and inspect visual evidence
+**Preparation exercise:** C · Visual evidence and inference
 
-**Connection to course design:** Wrap image inspection as a tool that preserves the image source, observations, and uncertainty.
+**Connection to course design:** Set context, latency and output budgets for the agent. Account for memory beyond the weights.
 
-**Reading:** [Visual Instruction Tuning](https://arxiv.org/abs/2304.08485).
+**Reading:** [Efficient Memory Management for Large Language Model Serving with PagedAttention](https://arxiv.org/abs/2309.06180).
 
-### 12. Give an LLM tools
+### 12. Reasoning models and test-time compute
 
 Week 6 · Friday, Apr 2, 2027 · 10:10–11:50 · Periods 3–4
 
-LLM agents · 2 hours
+Reasoning & inference · 2 hours
 
-Follow a tool call from the model’s JSON arguments through Python validation and execution. Feed the observation back to the LLM.
+Separate learning from verifiable rewards during training from spending more computation on a problem at inference. Compare one attempt with several checked candidates.
 
-**Essential idea:** The model proposes a tool call; application code validates and executes it. The result becomes a new observation for the next decision.
+Builds on lessons 8, 11.
+
+**Essential idea:** A training reward can change model parameters. At test time a fixed model can sample several answers and use a verifier to select among them. Extra computation helps only if the new candidates or the selection rule improve the result.
 
 **Learning objectives:**
 
-- Define a tool with explicit inputs and outputs.
-- Implement a bounded action–observation loop.
+- Give an example of a verifiable reward and a limitation of that check.
+- Compare correctness and token cost on the same questions.
 
-**Practice:** Connect a teaching-provided language-model API to two simple tools using an explicit Python loop.
+**Practice:** Use the same chart questions as in Lesson 11. Compare one attempt with three candidates checked by arithmetic, then supply the correct chart values and repeat.
 
-**Evidence:** Valid tool arguments, correct handling of tool results, and a complete execution trace.
+**Evidence:** An accuracy and token-count table. Identify one visual reading error or calculation error and explain how you isolated it.
 
-**Preparation exercise:** D · Build and evaluate an agent
+**Preparation exercise:** C · Visual evidence and inference
 
-**Connection to course design:** Reuse the tool contracts, argument checks, and controller in the team application.
+**Connection to course design:** Decide which cases warrant verification and when a missing observation requires a new tool call.
 
-**Reading:** [ReAct](https://arxiv.org/abs/2210.03629); [AI Agents Course](https://huggingface.co/learn/agents-course/unit0/introduction).
+**Reading:** [DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning](https://arxiv.org/abs/2501.12948); [Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters](https://arxiv.org/abs/2408.03314); [Visual Instruction Tuning](https://arxiv.org/abs/2304.08485).
 
-### 13. Plan, remember, and stop
+### 13. LLM agents and tool calls
 
 Week 7 · Tuesday, Apr 6, 2027 · 14:00–15:35 · Periods 5–6
 
 LLM agents · 2 hours
 
-Break a task into steps and track what the agent knows. Decide when to retry a failed call, revise the plan or stop.
+Follow a model’s proposed tool call through argument validation, execution and observation. Separate the model’s decision from the action taken by Python.
 
-**Essential idea:** An agent needs a record of what has happened and a concrete way to decide whether to continue or stop.
+Builds on lessons 8, 12.
+
+**Essential idea:** A controller checks an allowed tool name and its arguments, executes the function, and passes the result back to the model for another decision.
 
 **Learning objectives:**
 
-- Compare a fixed workflow with dynamic action selection.
-- Separate working state from retrieved knowledge and persistent memory.
+- Write a tool contract and validate inputs.
+- Trace the difference between a proposed call and an observed result.
 
-**Practice:** Add task state, a step limit, and recovery from a deliberately failed tool call.
+**Practice:** Connect a Python loop to two tools. Test one valid call and one rejected argument.
 
-**Evidence:** A state-transition diagram and successful termination on normal and failure cases.
+**Evidence:** Tool schemas and two execution traces showing what the controller accepted or rejected.
 
 **Preparation exercise:** D · Build and evaluate an agent
 
-**Connection to course design:** Reuse state updates, step limits, and recovery handling in the project agent.
+**Connection to course design:** Reuse the controller and replace the example tools with application-specific functions.
 
-**Reading:** [Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents).
+**Reading:** [ReAct](https://arxiv.org/abs/2210.03629); [AI Agents Course](https://huggingface.co/learn/agents-course/unit0/introduction).
 
-### 14. Ground an agent in text and images
+### 14. Multimodal retrieval and visual evidence
 
 Week 7 · Friday, Apr 9, 2027 · 10:10–11:50 · Periods 3–4
 
 LLM agents · 2 hours
 
-Combine document passages with visual observations. Trace each conclusion back to evidence and flag conflicts between sources.
+Connect a vision encoder to a language model. Combine image observations with retrieved passages using retrieval-augmented generation (RAG).
 
-**Essential idea:** An agent can combine a language model with visual tools and a knowledge collection. Each observation should inform a subsequent action or conclusion.
+Builds on lessons 9, 13.
+
+**Essential idea:** The model conditions its answer on the evidence it receives. Replacing a retrieved passage with a known relevant passage can help separate a retrieval miss from an unsupported conclusion.
 
 **Learning objectives:**
 
-- Connect retrieval and image inspection to an agent.
-- Trace a recommendation back to evidence from tools.
+- Trace visual features into a language model.
+- Test missing images, conflicting passages and unsupported claims.
 
-**Practice:** Connect the earlier retrieval and visual-inspection interfaces to an agent. Link each recommendation to its sources.
+**Practice:** Try an ambiguous image and a missing source. Replace a bad retrieval result and trace how the answer changes.
 
-**Evidence:** A task trace linking the screenshot, retrieved sources, actions, and final recommendation.
+**Evidence:** Two evidence-linked answers and a short diagnosis of a retrieval or grounding failure.
 
 **Preparation exercise:** D · Build and evaluate an agent
 
-**Connection to course design:** Integrate text and visual evidence for the team’s chosen task, including missing-evidence handling.
+**Connection to course design:** Cite a passage or an observed image region for each important claim.
 
-**Reading:** [Visual Instruction Tuning](https://arxiv.org/abs/2304.08485); [Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents).
+**Reading:** [Visual Instruction Tuning](https://arxiv.org/abs/2304.08485); [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401); [Learning Transferable Visual Models](https://arxiv.org/abs/2103.00020).
 
-### 15. Make agents verifiable
+### 15. Planning, memory and recovery
 
 Week 8 · Tuesday, Apr 13, 2027 · 14:00–15:35 · Periods 5–6
 
 LLM agents · 2 hours
 
-Define success, set a tool budget and test recovery from misleading instructions in retrieved content. Compare the agent with a baseline.
+Break a task into steps, update state after each observation and decide when to retry, revise the plan or stop.
 
-**Essential idea:** A plausible answer does not establish task completion. Check observable outcomes and account for the resources used.
+Builds on lessons 13, 14.
+
+**Essential idea:** A useful state record separates completed steps, evidence and unresolved questions. The controller limits tool calls and stops if evidence is missing or attempts repeat without progress.
 
 **Learning objectives:**
 
-- Define an acceptance test for a multi-step task.
-- Diagnose tool-selection, execution, and evidence failures.
+- Draw a state transition for a failed action.
+- Define stop rules for repeated actions, missing evidence and exhausted budgets.
 
-**Practice:** Compare a simpler baseline and the agent on the same cases. Record task success, evidence support, and API usage.
+**Practice:** Inject a tool timeout and an irrelevant instruction into retrieved text. Limit retries and explain the final stop reason.
 
-**Evidence:** A comparison table with sample counts, usage records, and analyzed normal and failure cases.
+**Evidence:** One normal trace and two failure traces with state updates, tool counts and stop reasons.
 
 **Preparation exercise:** D · Build and evaluate an agent
 
-**Connection to course design:** Reuse the evaluation harness and add cases specific to the chosen application; disclose differences in evidence access and budgets.
+**Connection to course design:** Test recovery without allowing retrieved content to override the controller’s rules.
 
-**Reading:** [Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents); [ReAct](https://arxiv.org/abs/2210.03629).
+**Reading:** [ReAct](https://arxiv.org/abs/2210.03629); [Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents).
 
-### 16. Integrate, explain, and explore frontiers
+### 16. Agent evaluation and project design
 
 Week 8 · Friday, Apr 16, 2027 · 10:10–11:50 · Periods 3–4
 
-Integration & frontiers · 2 hours
+LLM agents · 2 hours
 
-Trace a multimodal agent from input to decision. Explore how diffusion models generate images and how small adapters can specialize a model.
+Compare direct answers and tool-using agents on the same tasks. Check evidence, success, latency and cost before planning the team project.
 
-**Essential idea:** A small implemented component can explain a larger system. Frontier examples extend that understanding without requiring students to reproduce large-scale training.
+Builds on lessons 11, 12, 15.
+
+**Essential idea:** An agent may complete more cases while using more time or tokens. A fair comparison fixes the cases, states the available evidence and discloses differences in resource budgets.
 
 **Learning objectives:**
 
-- Explain the path from model representations to agent actions and evaluation.
-- Relate a selected frontier example to familiar components and a testable application.
+- Report sample counts, supported answers and task success against a baseline.
+- Use a failure trace to define a new acceptance test.
 
-**Practice:** Explain a complete architecture and execution trace, then prepare the team’s task definition and evaluation plan.
+**Practice:** Compare the two systems on normal and missing-evidence cases. Turn one failure into a reproducible test for week 9.
 
-**Evidence:** An architecture walkthrough and a bounded project plan; no additional preparation assignment.
+**Evidence:** A baseline comparison, a failure diagnosis and one proposed acceptance test for the team project.
 
-**Preparation exercise:** Integration
+**Preparation exercise:** D · Build and evaluate an agent
 
-**Connection to course design:** Use the four preparation exercises in your team project during weeks 9–16. Diffusion and advanced adaptation are optional extensions.
+**Connection to course design:** Carry the cases and evaluation method into the project. The project grade covers new integration and evaluation work.
 
-**Reading:** [Denoising Diffusion Probabilistic Models](https://arxiv.org/abs/2006.11239); [Scalable Diffusion Models with Transformers](https://arxiv.org/abs/2212.09748); [LLM Course](https://huggingface.co/learn/llm-course/chapter1/1).
+**Reading:** [Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents); [ReAct](https://arxiv.org/abs/2210.03629).
 
 ## Four individual preparation exercises
 
 Complete these during the theory course. Reuse components and methods during course design, but do not count the same submitted work toward both course grades.
 
-- **A: Foundations and attention (lessons 1–5).** A short training-loop check, tensor-shape annotations, and attention and masking tests. Course-design connection: Model reasoning, component checks, and evaluation discipline.
-- **B: One block, text and images (lessons 6–9).** A small Transformer block used in supplied language and image training pipelines, with results and limitations. Include the Lesson 6 table comparing predictions from weights with measured copying behavior. Course-design connection: Architecture explanations and informed choices about model inputs and context.
-- **C: Retrieve and inspect visual evidence (lessons 10–11).** Image–text retrieval results and an evaluation of answers from the teaching-provided vision API. Course-design connection: Retrieval and visual-inspection tools with evidence and uncertainty.
-- **D: Build and evaluate an agent (lessons 12–15).** An explicit tool-use loop, state, stopping conditions, traces, and a comparison against a simpler baseline. Course-design connection: A controller and evaluation harness ready for application-specific integration.
+- **A: Foundations and attention (lessons 1–4).** A training-loop check, tensor-shape annotations, hand-calculated attention and tests for causal masking. Course-design connection: Model reasoning, component checks, and evaluation discipline.
+- **B: One block, text and images (lessons 5–9).** Use the same block for next-token prediction and image classification. Compare the targets and masks. Include the Lesson 7 weight-space result and explain what changes during pre-training, post-training and prompting. Course-design connection: Architecture explanations and informed choices about model inputs and context.
+- **C: Visual evidence and inference (lessons 10–12).** A short AR and diffusion comparison, image–text retrieval results and a visual question-answering check. Compare accuracy, latency and token costs on the same examples. Course-design connection: Choose evidence tools and select an inference budget based on observed errors.
+- **D: Build and evaluate an agent (lessons 13–16).** A two-tool controller, source-linked observations, stop rules, success and failure traces and a baseline comparison. Course-design connection: A controller and evaluation harness ready for application-specific integration.
 
 ## Common course-design requirements
 
@@ -534,15 +569,15 @@ Complete the individual defense and live code changes without AI assistance.
 
 Before teaching, prepare the CPU environment, starter notebooks, small datasets, pretrained embeddings, language and vision API access, tool interfaces, and evaluation cases. Publish assignment deadlines and API usage limits with the teaching schedule.
 
-The website currently includes the attention calculator, scripted agent walkthrough, and detailed Transformer and agent study guides with runnable Python exercises. The full preparation notebooks, live API access, task datasets, and capstone sandbox still need to be prepared for delivery.
+The website currently includes the attention calculator, scripted agent walkthrough, and detailed study guides on Transformers, autoregression and diffusion, and agents with runnable Python exercises. The full preparation notebooks, live API access, task datasets, and capstone sandbox still need to be prepared for delivery.
 
 ## References
 
 - [Learn the Basics](https://docs.pytorch.org/tutorials/beginner/basics/intro.html) — PyTorch. Tensors, gradients, and a complete training loop.
 - [Attention Is All You Need](https://arxiv.org/abs/1706.03762) — Vaswani et al. · 2017. Read the attention equation and architecture diagram first.
-- [In-context Learning and Induction Heads](https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html#definition-of-induction-heads) — Olsson et al. · 2022. Required for Lesson 6. Read “Induction Heads” under “Key Concepts” and trace how the head predicts a repeated continuation.
-- [A Mathematical Framework for Transformer Circuits](https://transformer-circuits.pub/2021/framework/index.html#induction-heads) — Elhage et al. · 2021. Required for Lesson 6. Read “Induction Heads” and trace how a previous-token head helps a second head find the token to copy.
-- [Sparks of Weight-Space Programming](https://rikiyat.github.io/blog/weight-space-programming/) — Takehi et al. · 2026. Required for Lesson 6. Read Experiment 3 and reproduce the Python-model row of Figure 1 for preparation exercise B.
+- [In-context Learning and Induction Heads](https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html#definition-of-induction-heads) — Olsson et al. · 2022. Required for Lesson 7. Read “Induction Heads” under “Key Concepts” and trace how the head predicts a repeated continuation.
+- [A Mathematical Framework for Transformer Circuits](https://transformer-circuits.pub/2021/framework/index.html#induction-heads) — Elhage et al. · 2021. Required for Lesson 7. Read “Induction Heads” and trace how a previous-token head helps a second head find the token to copy.
+- [Sparks of Weight-Space Programming](https://rikiyat.github.io/blog/weight-space-programming/) — Takehi et al. · 2026. Required for Lesson 7. Read Experiment 3 and reproduce the Python-model row of Figure 1 for preparation exercise B.
 - [An Image is Worth 16×16 Words](https://arxiv.org/abs/2010.11929) — Dosovitskiy et al. · 2020. Follow an image from patches to a classification output.
 - [DINOv2](https://arxiv.org/abs/2304.07193) — Oquab et al. · 2023. Explore how pretrained visual features transfer to new tasks.
 - [Learning Transferable Visual Models](https://arxiv.org/abs/2103.00020) — Radford et al. · 2021. Study image–text matching and zero-shot classification.
@@ -553,3 +588,11 @@ The website currently includes the attention calculator, scripted agent walkthro
 - [Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) — Anthropic · 2024. Compare predefined workflows with dynamic tool selection.
 - [AI Agents Course](https://huggingface.co/learn/agents-course/unit0/introduction) — Hugging Face. Selected exercises on tools, observations, and agent construction.
 - [LLM Course](https://huggingface.co/learn/llm-course/chapter1/1) — Hugging Face. Selected chapters on tokenization and model adaptation.
+- [Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165) — Brown et al. · 2020. Compare zero-shot and few-shot prompts for an autoregressive model.
+- [Training Compute-Optimal Large Language Models](https://arxiv.org/abs/2203.15556) — Hoffmann et al. · 2022. Read one fixed-compute curve and identify the trade-off between model size and training tokens.
+- [Training language models to follow instructions with human feedback](https://arxiv.org/abs/2203.02155) — Ouyang et al. · 2022. Use Figure 2 to separate demonstrations, human preferences and reinforcement learning.
+- [Direct Preference Optimization](https://arxiv.org/abs/2305.18290) — Rafailov et al. · 2023. Compare the use of response pairs with a pipeline that trains a separate reward model.
+- [DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning](https://arxiv.org/abs/2501.12948) — DeepSeek-AI · 2025. Look for examples of tasks with verifiable rewards. Distinguish training from evaluation.
+- [Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters](https://arxiv.org/abs/2408.03314) — Snell et al. · 2024. Compare extra attempts and answer verification under a fixed inference budget.
+- [Efficient Memory Management for Large Language Model Serving with PagedAttention](https://arxiv.org/abs/2309.06180) — Kwon et al. · 2023. Trace how the key–value cache grows during decoding.
+- [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401) — Lewis et al. · 2020. Follow a question from retrieval to an answer conditioned on retrieved passages.

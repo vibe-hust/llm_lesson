@@ -10,12 +10,18 @@ import { ENABLE_PYTHON_EXERCISES } from '../dist/config.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 assert.equal(lessons.length, 16);
+assert.deepEqual(lessons.map(l => l.id), Array.from({length: 16}, (_, i) => i + 1));
 assert.equal(new Set(lessons.map(lesson => lesson.id)).size, 16);
 assert.equal(lessons.reduce((sum, lesson) => sum + lesson.hours, 0), 32);
 for (const [id, track] of Object.entries(tracks)) {
   assert.equal(lessons.filter(lesson => lesson.track === id).reduce((sum, lesson) => sum + lesson.hours, 0), track.hours, `${id} hour allocation`);
 }
 for (const lesson of lessons) {
+  assert.ok(lesson.buildsOn.every(id => id >= 1 && id < lesson.id), `Check prerequisites for ${lesson.id}`);
+  if (lesson.guideSection) {
+    const guide = await readFile(path.join(root, 'dist/lessons', lesson.guide + '.html'), 'utf8');
+    assert.ok(guide.includes(`id="${lesson.guideSection}"`));
+  }
   assert.ok(tracks[lesson.track] && lesson.objectives.length && lesson.practice && lesson.evidence && lesson.projectUse);
   if (lesson.preparation) {
     assert.ok(preparations.find(item => item.id === lesson.preparation)?.lessons.includes(lesson.id), `Missing preparation mapping for lesson ${lesson.id}`);
@@ -74,6 +80,7 @@ for (const file of files.filter(file => file.endsWith('.js'))) {
 }
 const syllabus = await readFile(path.join(root, 'dist/syllabus.md'), 'utf8');
 const homepage = pages.get(path.join(dist, 'index.html')).html;
+assert.deepEqual([...homepage.matchAll(/data-filter="([^"]+)"/g)].map(m => m[1]), ['all', ...Object.keys(tracks)]);
 const timetable = homepage.match(/id="schedule"[\s\S]*?<\/table>/)?.[0];
 assert.ok(timetable, 'Missing the lecture timetable');
 const sessions = [...timetable.matchAll(/<tr>(.*?)<\/tr>/gs)].map(row => row[1].replace(/<[^>]+>/g, ''));

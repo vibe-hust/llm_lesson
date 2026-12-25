@@ -9,13 +9,13 @@ The courses serve the 2025 AI Large Model Experimental Class in spring 2027. The
 
 ## Course design
 
-The 16 lessons allocate 4 hours to neural networks and PyTorch, 10 to Transformer fundamentals, 8 to language, vision, and multimodal models, 8 to LLM agents, and 2 to integration and frontier examples. Students know Python but are not assumed to have neural-network or PyTorch experience. The required depth is understand and implement; automatic differentiation is used for training and lengthy derivations are optional.
+The 16 lessons allocate 4 teaching hours to foundations, 8 to Transformers and autoregressive modeling, 4 to pre-training and alignment, 4 to vision and diffusion, 4 to inference and reasoning, and 8 to LLM agents. Students know Python but are not assumed to have neural-network or PyTorch experience. The required depth is understand and implement; automatic differentiation is used for training and lengthy derivations are optional.
 
 Each lesson connects objectives, practical work, evidence, and a specific use in course design. Four individual preparation exercises lead into a team project involving perception, retrieval, tool use, and evaluation. Teams choose different applications under common requirements. Required work uses laptops and teaching-provided language and vision APIs; no GPU is required.
 
 Theory assessment consists of individual exercises and quizzes. The weights are pending confirmation. Project grading is 25% implementation, 25% evaluation and failure analysis, 15% reproducibility, and 35% individual defense and live modification. Preparation work is not graded twice. AI assistance is allowed in exercises and projects with disclosure. Students complete the defense and live code changes without AI assistance.
 
-The lecture schedule follows the HUST course timetable dated 24 December 2026 and the [main campus class periods](https://sfl.hust.edu.cn/info/1074/8357.htm). Assignment deadlines and API limits remain open. The full preparation notebooks, live API access, datasets, and capstone sandbox still need to be prepared; only the two detailed browser exercises are currently implemented.
+The lecture schedule follows the HUST course timetable dated 24 December 2026 and the [main campus class periods](https://sfl.hust.edu.cn/info/1074/8357.htm). Assignment deadlines and API limits remain open. The full preparation notebooks, live API access, datasets, and capstone sandbox still need to be prepared; the three browser study guides include working Python exercises.
 
 ## Website
 
@@ -33,6 +33,7 @@ The preview is served at `http://127.0.0.1:4173`. Python 3 and Node.js 22 or lat
 ## Detailed lessons and Python exercises
 
 - [Transformer fundamentals](https://vibe-hust.github.io/llm_lesson/lessons/transformer-fundamentals.html): representations, Q/K/V, a worked attention calculation, causal masking, Transformer blocks, and the connection between language and vision.
+- [Autoregression and diffusion](https://vibe-hust.github.io/llm_lesson/lessons/autoregression-and-diffusion.html) compares sequence likelihood, shifted targets, forward noise and a clean-sample estimate.
 - [LLM agents](https://vibe-hust.github.io/llm_lesson/lessons/llm-agents.html): tools, a bounded controller, state, failure cases, and the transition to a multimodal project.
 
 Each lesson includes one collapsible exercise. Students can edit and run it in the browser. The agent exercise uses a clearly labeled deterministic mock model and fictional data; its controller and tools are real Python code.
@@ -78,7 +79,7 @@ Lecturer titles, research interests, and public email addresses are based on the
 - `dist/exercises/*.py`: the source loaded by the browser exercises.
 - `dist/syllabus.md`: complete syllabus in Markdown; regenerate with `node scripts/export-syllabus.mjs` after editing course data.
 - `scripts/check.mjs`: content, reference, link, and attention checks; also runs the Python exercise tests.
-- `scripts/check_exercises.py`: numerical attention checks and agent success/failure cases.
+- `scripts/check_exercises.py`: numerical attention, generation and agent tests.
 
 The attention example computes softmax weights from fixed illustrative Q/K vectors. The agent example is explicitly labeled as a scripted walkthrough and does not call a live model. The capstone descriptions are project briefs, not claims that those applications are already implemented.
 

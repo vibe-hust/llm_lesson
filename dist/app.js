@@ -1,5 +1,5 @@
-import { lessons, tracks, resources, preparations, projectRequirements, milestones } from './content.js?v=spring-2027-6';
-import { lectureSlot, weekRange, weekTopics, dateNote } from './schedule.js?v=spring-2027-1';
+import { lessons, tracks, resources, preparations, projectRequirements, milestones } from './content.js?v=spring-2027-7';
+import { lectureSlot, weekRange, weekTopics, dateNote } from './schedule.js?v=spring-2027-2';
 import { attentionWeights, attentionExamples } from './attention.js';
 
 const $ = selector => document.querySelector(selector);
@@ -36,7 +36,9 @@ function renderLessons(filter = 'all') {
     weeks.get(slot.week).push(lessonRow(lesson, slot));
   }
   for (const [week, rows] of weeks) {
-    grid.createTBody().innerHTML = `
+    const group = grid.createTBody();
+    group.id = `week-${week}`;
+    group.innerHTML = `
       <tr class="week-row"><th scope="rowgroup" colspan="3"><strong>Week ${week}</strong> ${weekTopics[week - 1]}</th></tr>
       ${rows.join('')}`;
   }
@@ -54,10 +56,13 @@ function showLesson(id) {
   currentLesson = id;
   const lesson = lessons.find(item => item.id === id);
   const studyGuide = lesson.guide;
+  const section = lesson.guideSection ? '#' + lesson.guideSection : '';
+  const prior = lesson.buildsOn.map(n => padded(n) + '. ' + lessons[n - 1].title);
   const { week, day, date, time } = lectureSlot(id);
   $('#dialog-eyebrow').textContent = `Lesson ${padded(id)} · Week ${week} · ${day}, ${date}, 2027 · ${time} · ${$('.lecture-room').textContent}`;
   $('#dialog-content').innerHTML = `<h2 id="dialog-title">${lesson.title}</h2><p>${lesson.description}</p>
-    ${studyGuide ? `<div class="dialog-section"><a href="lessons/${studyGuide}.html">Open the detailed study guide →</a></div>` : ''}
+    ${studyGuide ? `<div class="dialog-section"><a href="lessons/${studyGuide}.html${section}">Open the detailed study guide →</a></div>` : ''}
+    ${prior.length ? `<div class="dialog-section"><h3>Builds on</h3><p>${prior.join(' · ')}</p></div>` : ''}
     <div class="dialog-section"><h3>The essential idea</h3><p>${lesson.concept}</p></div>
     <div class="dialog-section"><h3>After this lesson, you can</h3><ul>${lesson.objectives.map(item => `<li>${item}</li>`).join('')}</ul></div>
     <div class="dialog-section"><h3>Put it into practice</h3><p>${lesson.practice}</p><span class="dialog-lab">${lesson.lab}</span></div>

@@ -8,13 +8,13 @@ const monthDay = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeri
 
 export const weekTopics = [
   'Neural networks and PyTorch',
-  'Tokens, image patches and attention',
-  'Inside a Transformer block',
-  'Position and next-token prediction',
-  'Vision Transformers and image–text retrieval',
-  'Visual grounding and tool use',
-  'Agent planning, memory and evidence',
-  'Evaluation and system design',
+  'Attention and Transformer blocks',
+  'Autoregressive generation and pre-training',
+  'Learning from context and human feedback',
+  'Image understanding and diffusion',
+  'Inference costs and reasoning',
+  'Tool use and multimodal evidence',
+  'Agent control, evaluation and project design',
 ];
 
 function calendarDay(week, offset) {

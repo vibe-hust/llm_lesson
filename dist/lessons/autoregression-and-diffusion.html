@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#9e2837">
+  <meta name="description" content="Score an autoregressive sequence and work through a diffusion step with two numerical examples and editable Python.">
+  <title>Autoregression and diffusion · HUST</title>
+  <link rel="icon" href="../assets/favicon.svg?v=academic-1" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=academic-6">
+  <link rel="stylesheet" href="lesson.css?v=academic-1">
+  <script type="module" src="lesson.js?v=academic-2"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="header-source" href="https://github.com/vibe-hust/llm_lesson" target="_blank" rel="noopener noreferrer">Course repository ↗</a>
+    </div>
+  </header>
+  <nav class="course-nav" aria-label="Main navigation"><div class="wrap">
+    <a href="../index.html#courses">Overview</a><a href="../index.html#lecturers">Lecturers</a><a href="../index.html#syllabus">Schedule</a><a href="../index.html#assessment">Assessment</a><a href="../index.html#resources">Resources</a>
+  </div></nav>
+  <div class="lesson-layout wrap">
+    <aside class="lesson-toc"><nav aria-label="On this page"><h2>On this page</h2><a href="#autoregression">Autoregressive models</a><a href="#diffusion">Diffusion models</a><a href="#compare">Compare the two</a><a href="#reading">Reading</a></nav></aside>
+  <main id="main" class="lesson-document">
+    <article>
+      <header>
+        <p class="eyebrow">Generation · Lessons 05 and 10</p>
+        <h1>Autoregression and diffusion</h1>
+        <p class="lesson-lead">Follow a three-token prediction and a single noisy value. In each example, identify what the model sees, what it predicts and what changes during generation.</p>
+        <p class="lesson-meta-line">Start with the <a href="transformer-fundamentals.html#mask">causal mask</a>. Return to the second example after studying image patches in Lesson 9.</p>
+      </header>
+      <section aria-labelledby="autoregression">
+        <h2 id="autoregression">1. Predict the next token</h2>
+        <p>An autoregressive (AR) model assigns probabilities in a chosen order. Suppose the first three tokens are A, B and C. Multiply the probability of each observed token given its prefix.</p>
+        <pre><code>P(A, B, C) = P(A) × P(B | A) × P(C | A, B)
+           = 0.50 × 0.80 × 0.25 = 0.10</code></pre>
+        <p>This scores the prefix. To score a complete sequence that ends here, include the probability of the end token after C.</p>
+        <h3>Training on known prefixes</h3>
+        <p>Shift the targets by one position. At the position containing B the model should predict C. A causal mask prevents that position from reading C while the model scores all the known prefixes in one forward pass.</p>
+        <pre><code>Input     START   A   B   C
+Target      A     B   C   END</code></pre>
+        <p>The loss for an observed token is the negative log of its predicted probability. For our first three targets the mean is −ln(0.10) / 3 ≈ 0.7675 nats. The least likely target, C, contributes the most.</p>
+        <h3>Generating from a prefix</h3>
+        <p>Start from A. Choose the most likely token or sample from the distribution. If the choice is B, append it and predict from A B. A different choice changes the next distribution. Stop at an end token or a length limit.</p>
+      </section>
+      <section aria-labelledby="diffusion">
+        <h2 id="diffusion">2. Learn to denoise</h2>
+        <p>Consider one coordinate of an image representation. During training, sample a timestep t and a Gaussian noise value ε. The schedule determines the fraction of signal power retained, written as ᾱₜ. Take a clean value of 1, ᾱₜ = 0.64 and ε = −0.5.</p>
+        <pre><code>xₜ = √ᾱₜ × x₀ + √(1 − ᾱₜ) × ε
+   = 0.8 × 1 + 0.6 × (−0.5) = 0.50</code></pre>
+        <p>In the noise-prediction version of DDPM, the network sees the noisy input and timestep. It learns by minimizing the mean squared error between its prediction and the noise we added. Suppose it predicts −0.4. The squared error on this coordinate is 0.01.</p>
+        <pre><code>Estimated x₀ = (xₜ − √(1 − ᾱₜ) × predicted noise) / √ᾱₜ
+             = (0.50 − 0.6 × (−0.4)) / 0.8 = 0.925</code></pre>
+        <h3>From one estimate to a sample</h3>
+        <p>At generation time, start with random noise. At each timestep the sampler uses a new network prediction and the noise schedule to produce a less noisy state. Repeat toward t = 0. The calculation above estimates the clean value at one timestep. A full sampler still needs the sequence of updates.</p>
+        <p>A Diffusion Transformer (DiT) splits a noisy latent representation into patches. The Transformer exchanges information across patches, conditioned on the timestep and optionally a class label. Its output helps the sampler update the latent, which an image decoder finally turns into pixels.</p>
+      </section>
+      <section aria-labelledby="compare">
+        <h2 id="compare">3. Compare the training and sampling steps</h2>
+        <div class="lesson-table-wrap"><table>
+          <caption>Two examples of generation with a Transformer</caption>
+          <thead><tr><th scope="col">Question</th><th scope="col">AR decoder</th><th scope="col">Noise prediction in diffusion</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Input</th><td>Visible prefix</td><td>Noisy sample and timestep</td></tr>
+            <tr><th scope="row">Target</th><td>Next token</td><td>Added noise</td></tr>
+            <tr><th scope="row">Loss</th><td>Cross-entropy</td><td>Mean squared error</td></tr>
+            <tr><th scope="row">Generation</th><td>Grow the prefix</td><td>Refine a noisy state</td></tr>
+          </tbody>
+        </table></div>
+        <div class="lesson-callout"><strong>Check your understanding.</strong> An image can also be generated autoregressively by ordering discrete image tokens. The training target and generation procedure tell you which method is in use.</div>
+      </section>
+      <details class="python-exercise" data-python-exercise data-source="../exercises/autoregression_and_diffusion.py" hidden>
+        <summary>Python exercise · Score a prefix and estimate a clean value</summary>
+        <div class="exercise-body">
+          <p>Run the two calculations with fixed illustrative values. Change one input at a time and predict the result before pressing Run.</p>
+          <p class="exercise-note">No packages or GPU needed. Browser execution uses <a href="https://pyodide.org/en/stable/usage/webworker.html" target="_blank" rel="noopener noreferrer">Pyodide</a>, loaded only when you press Run. Each run starts fresh. Your code runs in this browser.</p>
+          <label for="python-code">Python code</label>
+          <textarea id="python-code" class="python-editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="python-status" disabled></textarea>
+          <div class="exercise-actions">
+            <button class="button button-dark" data-run disabled>Run Python</button>
+            <button class="button button-outline" data-stop hidden>Stop</button>
+            <button class="button button-outline" data-reset disabled>Reset code</button>
+          </div>
+          <p id="python-status" class="exercise-status" data-status role="status">Open the exercise to load its code.</p>
+          <pre class="exercise-output" data-output aria-label="Python output" tabindex="0">Your output will appear here.</pre>
+          <h3>Check your result</h3>
+          <p>The prefix probability is 0.1000. The noisy value is 0.5000 and the recovered estimate is 0.9250.</p>
+          <ol>
+            <li>Change the last probability to 0.50. Why does the mean loss fall?</li>
+            <li>Set the estimated noise to −0.5. Check the absolute error.</li>
+            <li>Restore the example, then change the retained signal power to 0.04. Explain why the same prediction error now produces a larger reconstruction error.</li>
+          </ol>
+        </div>
+      </details>
+      <section aria-labelledby="reading">
+        <h2 id="reading">Reading</h2>
+        <ul><li><a href="https://arxiv.org/abs/2005.14165">Brown et al., Language Models are Few-Shot Learners</a>. Identify what changes in the input when examples are added.</li>
+        <li><a href="https://arxiv.org/abs/2006.11239">Ho et al., Denoising Diffusion Probabilistic Models</a>. Compare the training and sampling algorithms.</li>
+        <li><a href="https://arxiv.org/abs/2212.09748">Peebles and Xie, Scalable Diffusion Models with Transformers</a>. Trace the noisy patches through the architecture.</li></ul>
+      </section>
+    </article>
+    <nav class="lesson-next" aria-label="Lesson navigation"><a href="transformer-fundamentals.html">← Transformer fundamentals</a><a href="llm-agents.html">LLM agents →</a></nav>
+  </main>
+  </div>
+  <footer class="lesson-footer">HUST · School of Software Engineering · Spring 2027</footer>
+</body>
+</html>

@@ -29,7 +29,7 @@
         <p class="eyebrow">Transformers</p>
         <h1>Transformer fundamentals</h1>
         <p class="lesson-lead">Turn a sequence of vectors into a sequence that uses context. Start with one attention head, then see how it fits into a model for text or images.</p>
-        <p class="lesson-meta-line">Companion to lessons 03–07 · Bridge to lessons 08–09<br>Prerequisites: Python lists, vectors, dot products, and matrix multiplication</p>
+        <p class="lesson-meta-line">Companion to lessons 03–04, 07 and 09<br>Prerequisites: Python lists, vectors, dot products, and matrix multiplication</p>
       </header>
 
       <section aria-labelledby="goals">
@@ -143,7 +143,7 @@ Output vectors (3 x 2):
 
       <section aria-labelledby="reading">
         <h2 id="reading">Required reading</h2>
-        <p>For Lesson 6, read these selections in order.</p>
+        <p>For Lesson 7, read these selections in order.</p>
         <ol>
           <li><a href="https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html#definition-of-induction-heads">Olsson et al., <cite>In-context Learning and Induction Heads</cite></a> (2022). Read “Induction Heads” under “Key Concepts.” For <code>z m r … z</code>, identify which earlier position the final <code>z</code> attends to and which token that helps it predict.</li>
           <li><a href="https://transformer-circuits.pub/2021/framework/index.html#induction-heads">Elhage et al., <cite>A Mathematical Framework for Transformer Circuits</cite></a> (2021). Read “Induction Heads” in the section on two-layer models. In <code>z m r … z</code>, what does the first head write at the position of <code>m</code>, and how does the second head use it?</li>
@@ -172,7 +172,7 @@ python weight_space_homework.py</code></pre>
         <p><strong>Submit with exercise B.</strong> Include your code and a table with the source head, candidate head, weight score, and behavioral score. Include one lower-ranked head for comparison. State whether you recovered all three reported copying heads, describe any mismatch, and explain why the two scores can have different values for the same head. <a href="https://github.com/RikiyaT/lm_understand-logs/blob/4d09ba6d6a7e891dd8063974dfe81b3d78e3494f/exp3_language/runs/python_r0/final_answer.md">Compare your weight scores with the authors’ run record</a>.</p>
       </section>
     </article>
-    <nav class="lesson-next" aria-label="Lesson navigation"><a href="../index.html#syllabus">← Back to the schedule</a><a href="llm-agents.html">Next: LLM agents →</a></nav>
+    <nav class="lesson-next" aria-label="Lesson navigation"><a href="../index.html#syllabus">← Back to the schedule</a><a href="autoregression-and-diffusion.html">Autoregression and diffusion →</a></nav>
   </main>
   </div>
   <footer class="lesson-footer">HUST · School of Software Engineering · Spring 2027</footer>

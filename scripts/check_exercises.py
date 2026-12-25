@@ -20,6 +20,23 @@ def load(name):
 
 t = load("transformer_fundamentals")
 a = load("llm_agents")
+g = load("autoregression_and_diffusion")
+
+
+class GenerationChecks(unittest.TestCase):
+    def test_prefix(self):
+        joint, loss = g.score(g.PROBS)
+        self.assertAlmostEqual(joint, 0.1)
+        self.assertAlmostEqual(loss, 0.7675283643)
+        self.assertLess(g.score([0.5, 0.8, 0.5])[1], loss)
+
+    def test_denoising(self):
+        self.assertAlmostEqual(g.mix(1, 0.64, -0.5), 0.50)
+        self.assertAlmostEqual(g.recover(0.5, 0.64, -0.4), 0.925)
+        for power in (0.64, 0.04):
+            x = g.mix(1, power, -0.5)
+            self.assertAlmostEqual(g.recover(x, power, -0.5), 1)
+        self.assertGreater(abs(g.recover(x, 0.04, -0.4) - 1), 0.075)
 
 
 class AttentionChecks(unittest.TestCase):

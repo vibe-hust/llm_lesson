@@ -13,7 +13,7 @@ The 16 lessons allocate 4 teaching hours to foundations, 8 to Transformers and a
 
 Each lesson connects objectives, practical work, evidence, and a specific use in course design. Four individual preparation exercises lead into a team project involving perception, retrieval, tool use, and evaluation. Teams choose different applications under common requirements. Required work uses laptops and teaching-provided language and vision APIs; no GPU is required.
 
-Theory assessment consists of individual exercises and quizzes. The weights are pending confirmation. Project grading is 25% implementation, 25% evaluation and failure analysis, 15% reproducibility, and 35% individual defense and live modification. Preparation work is not graded twice. AI assistance is allowed in exercises and projects with disclosure. Students complete the defense and live code changes without AI assistance.
+The theory grade is based on four individual assignments. Their relative weights are pending confirmation. Project grading is 25% implementation, 25% evaluation and failure analysis, 15% reproducibility, and 35% individual defense and live modification. Preparation work is not graded twice. AI assistance is allowed in exercises and projects with disclosure. Students complete the defense and live code changes without AI assistance.
 
 The lecture schedule follows the HUST course timetable dated 24 December 2026 and the [main campus class periods](https://sfl.hust.edu.cn/info/1074/8357.htm). Assignment deadlines and API limits remain open. The full preparation notebooks, live API access, datasets, and capstone sandbox still need to be prepared; the three browser study guides include working Python exercises.
 

@@ -13,6 +13,8 @@ Both courses run in spring 2027. Students choose different applications under co
 
 ## Lecture schedule
 
+Dates are provisional and assume Week 1 starts on Monday, Feb 22, 2027.
+
 Weeks 1–8 · Room 212, East Building 12 · Wuhan time (UTC+8)
 
 | Day | Time | Periods |
@@ -48,9 +50,11 @@ Sixteen lessons of two teaching hours each. Each practical task contributes to o
 
 ### 01. How a neural network learns
 
+Week 1 · Tuesday, Feb 23, 2027 · 14:00–15:35 · Periods 5–6
+
 Neural networks & PyTorch · 2 hours
 
-Predictions, losses, gradients, parameter updates, and held-out data.
+Follow one prediction from loss to gradient to parameter update. Use held-out data to spot overfitting.
 
 **Essential idea:** A model learns by updating parameters to reduce a loss on training examples. Evaluate the result on separate data.
 
@@ -71,9 +75,11 @@ Predictions, losses, gradients, parameter updates, and held-out data.
 
 ### 02. Tensors and training with PyTorch
 
+Week 1 · Friday, Feb 26, 2027 · 10:10–11:50 · Periods 3–4
+
 Neural networks & PyTorch · 2 hours
 
-Tensor shapes, automatic differentiation, and a complete training loop.
+Trace a batch through a PyTorch training loop. Track tensor shapes and see how autograd computes gradients.
 
 **Essential idea:** PyTorch records operations so gradients can be computed automatically. A training loop updates parameters; an evaluation loop measures predictions without updating them.
 
@@ -94,9 +100,11 @@ Tensor shapes, automatic differentiation, and a complete training loop.
 
 ### 03. Text and images become vectors
 
+Week 2 · Tuesday, Mar 2, 2027 · 14:00–15:35 · Periods 5–6
+
 Transformers · 2 hours
 
-Text tokens, image patches, embeddings, and sequence length.
+Compare text tokens with image patches. See how vocabulary and patch size change the length of an embedding sequence.
 
 **Essential idea:** A text token and an image patch have different meanings, but both can be represented as a vector in a sequence.
 
@@ -117,9 +125,11 @@ Text tokens, image patches, embeddings, and sequence length.
 
 ### 04. Attention, one operation at a time
 
+Week 2 · Friday, Mar 5, 2027 · 10:10–11:50 · Periods 3–4
+
 Transformers · 2 hours
 
-Queries, keys, values, similarity scores, and softmax.
+Compute query–key scores, scale them and apply softmax. Use the resulting weights to mix value vectors.
 
 **Essential idea:** Attention computes a weighted combination of value vectors. The weights depend on comparisons between a query and the keys.
 
@@ -140,9 +150,11 @@ Queries, keys, values, similarity scores, and softmax.
 
 ### 05. Masks and multiple heads
 
+Week 3 · Tuesday, Mar 9, 2027 · 14:00–15:35 · Periods 5–6
+
 Transformers · 2 hours
 
-Causal visibility, parallel attention heads, and cross-attention.
+Trace which tokens a causal mask hides. Compare attention heads and see how cross-attention links two sequences.
 
 **Essential idea:** A mask controls which positions can contribute. Multiple heads apply different learned projections before their outputs are combined.
 
@@ -163,9 +175,11 @@ Causal visibility, parallel attention heads, and cross-attention.
 
 ### 06. Build a Transformer block
 
+Week 3 · Friday, Mar 12, 2027 · 10:10–11:50 · Periods 3–4
+
 Transformers · 2 hours
 
-Attention, feed-forward layers, residual paths, and normalization.
+Connect attention and feed-forward layers with residual paths and normalization. Trace how an induction head can predict m after z in ‘z m r … z’.
 
 **Essential idea:** A Transformer block combines communication between positions with transformations applied to each position.
 
@@ -186,9 +200,11 @@ Attention, feed-forward layers, residual paths, and normalization.
 
 ### 07. Positions, depth, and computation
 
+Week 4 · Tuesday, Mar 16, 2027 · 14:00–15:35 · Periods 5–6
+
 Transformers · 2 hours
 
-Positional information, stacked blocks, and attention cost.
+See how position encodings represent word order. Work out why doubling sequence length quadruples the number of attention scores per head.
 
 **Essential idea:** Models need a way to represent position. Increasing sequence length also increases the size of a full attention matrix.
 
@@ -209,9 +225,11 @@ Positional information, stacked blocks, and attention cost.
 
 ### 08. A Transformer that writes
 
+Week 4 · Friday, Mar 19, 2027 · 10:10–11:50 · Periods 3–4
+
 Language, vision & multimodal · 2 hours
 
-Causal language modeling, next-token targets, and sampling.
+Shift a sequence to create next-token targets. Compare how greedy decoding and temperature sampling choose the next token.
 
 **Essential idea:** A language model predicts a distribution over the next token. Generation repeatedly feeds the growing sequence back into the model.
 
@@ -232,9 +250,11 @@ Causal language modeling, next-token targets, and sampling.
 
 ### 09. A Transformer that sees
 
+Week 5 · Tuesday, Mar 23, 2027 · 14:00–15:35 · Periods 5–6
+
 Language, vision & multimodal · 2 hours
 
-Vision Transformers, patch embeddings, and visual recognition.
+Follow an image from patches to a class prediction. Identify which parts of a language Transformer a Vision Transformer can reuse.
 
 **Essential idea:** A Vision Transformer processes image patches as a sequence. Its output head and learning target determine the task.
 
@@ -255,9 +275,11 @@ Vision Transformers, patch embeddings, and visual recognition.
 
 ### 10. Align images and text
 
+Week 5 · Friday, Mar 26, 2027 · 10:10–11:50 · Periods 3–4
+
 Language, vision & multimodal · 2 hours
 
-Contrastive learning, shared embeddings, image–text similarity, and retrieval.
+Learn how contrastive training brings matching captions and images closer together. Use cosine similarity to rank images for a query.
 
 **Essential idea:** An image encoder and a text encoder can learn comparable representations. Similarity supports retrieval, while retrieval quality must be checked on labeled queries.
 
@@ -278,9 +300,11 @@ Contrastive learning, shared embeddings, image–text similarity, and retrieval.
 
 ### 11. Ask a model about an image
 
+Week 6 · Tuesday, Mar 30, 2027 · 14:00–15:35 · Periods 5–6
+
 Language, vision & multimodal · 2 hours
 
-Visual encoders, language-model connections, visual instructions, and grounding.
+Trace how visual features reach a language model. Separate claims supported by the image from details the model inferred.
 
 **Essential idea:** A vision–language model generates an answer from an image and text. Its answer may contain claims that are not supported by the visible evidence.
 
@@ -301,9 +325,11 @@ Visual encoders, language-model connections, visual instructions, and grounding.
 
 ### 12. Give an LLM tools
 
+Week 6 · Friday, Apr 2, 2027 · 10:10–11:50 · Periods 3–4
+
 LLM agents · 2 hours
 
-Tool schemas, structured arguments, execution, and observations.
+Follow a tool call from the model’s JSON arguments through Python validation and execution. Feed the observation back to the LLM.
 
 **Essential idea:** The model proposes a tool call; application code validates and executes it. The result becomes a new observation for the next decision.
 
@@ -324,9 +350,11 @@ Tool schemas, structured arguments, execution, and observations.
 
 ### 13. Plan, remember, and stop
 
+Week 7 · Tuesday, Apr 6, 2027 · 14:00–15:35 · Periods 5–6
+
 LLM agents · 2 hours
 
-Task decomposition, working state, replanning, and termination.
+Break a task into steps and track what the agent knows. Decide when to retry a failed call, revise the plan or stop.
 
 **Essential idea:** An agent needs a record of what has happened and a concrete way to decide whether to continue or stop.
 
@@ -347,9 +375,11 @@ Task decomposition, working state, replanning, and termination.
 
 ### 14. Ground an agent in text and images
 
+Week 7 · Friday, Apr 9, 2027 · 10:10–11:50 · Periods 3–4
+
 LLM agents · 2 hours
 
-Document retrieval, visual observations, and evidence-based actions.
+Combine document passages with visual observations. Trace each conclusion back to evidence and flag conflicts between sources.
 
 **Essential idea:** An agent can combine a language model with visual tools and a knowledge collection. Each observation should inform a subsequent action or conclusion.
 
@@ -370,9 +400,11 @@ Document retrieval, visual observations, and evidence-based actions.
 
 ### 15. Make agents verifiable
 
+Week 8 · Tuesday, Apr 13, 2027 · 14:00–15:35 · Periods 5–6
+
 LLM agents · 2 hours
 
-Success criteria, retries, budgets, prompt injection, and failure recovery.
+Define success, set a tool budget and test recovery from misleading instructions in retrieved content. Compare the agent with a baseline.
 
 **Essential idea:** A plausible answer does not establish task completion. Check observable outcomes and account for the resources used.
 
@@ -393,9 +425,11 @@ Success criteria, retries, budgets, prompt injection, and failure recovery.
 
 ### 16. Integrate, explain, and explore frontiers
 
+Week 8 · Friday, Apr 16, 2027 · 10:10–11:50 · Periods 3–4
+
 Integration & frontiers · 2 hours
 
-Architecture synthesis and selected examples of diffusion, efficient adaptation, and emerging applications.
+Trace a multimodal agent from input to decision. Explore how diffusion models generate images and how small adapters can specialize a model.
 
 **Essential idea:** A small implemented component can explain a larger system. Frontier examples extend that understanding without requiring students to reproduce large-scale training.
 
@@ -467,16 +501,16 @@ Inspect a technical diagram, retrieve related course material, and explain its c
 
 ## Project schedule · Weeks 9–16
 
-The team project follows the core lectures and individual preparation exercises.
+Four teaching hours per week. Dates show provisional week ranges. Class times and room will be announced separately.
 
-- **Week 9 · Define the task.** Choose an application, divide responsibilities, define acceptance criteria, and save baseline results.
-- **Week 10 · Design the tools.** Choose the models and specify inputs, outputs, and errors for at least two tools.
-- **Week 11 · Test retrieval and vision.** Check the retrieved passages and image observations against their sources.
-- **Week 12 · Integrate the agent.** Connect the controller, state, and tools. Save a complete trace for one task.
-- **Week 13 · Handle failures.** Test stop rules and recovery when evidence is missing or a tool fails.
-- **Week 14 · Evaluate the system.** Compare the agent with the baseline on the same cases. Analyze failures and API usage.
-- **Week 15 · Reproduce the results.** Have a teammate follow the setup instructions and verify the reported results.
-- **Week 16 · Demonstrate and defend.** Present the shared system. Each student explains the design and makes a live code change without AI assistance.
+- **Week 9 · Apr 19–25 · Define the task.** Choose an application, divide responsibilities, define acceptance criteria, and save baseline results.
+- **Week 10 · Apr 26–May 2 · Design the tools.** Choose the models and specify inputs, outputs, and errors for at least two tools.
+- **Week 11 · May 3–9 · Test retrieval and vision.** Check the retrieved passages and image observations against their sources.
+- **Week 12 · May 10–16 · Integrate the agent.** Connect the controller, state, and tools. Save a complete trace for one task.
+- **Week 13 · May 17–23 · Handle failures.** Test stop rules and recovery when evidence is missing or a tool fails.
+- **Week 14 · May 24–30 · Evaluate the system.** Compare the agent with the baseline on the same cases. Analyze failures and API usage.
+- **Week 15 · May 31–Jun 6 · Reproduce the results.** Have a teammate follow the setup instructions and verify the reported results.
+- **Week 16 · Jun 7–13 · Demonstrate and defend.** Present the shared system. Each student explains the design and makes a live code change without AI assistance.
 
 ## Assessment
 

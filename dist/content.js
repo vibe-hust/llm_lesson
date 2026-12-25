@@ -94,7 +94,7 @@ export const lessons = [
     "id": 1,
     "track": "foundations",
     "title": "How a neural network learns",
-    "description": "Predictions, losses, gradients, parameter updates, and held-out data.",
+    "description": "Follow one prediction from loss to gradient to parameter update. Use held-out data to spot overfitting.",
     "concept": "A model learns by updating parameters to reduce a loss on training examples. Evaluate the result on separate data.",
     "objectives": [
       "Identify inputs, targets, and trainable parameters.",
@@ -112,7 +112,7 @@ export const lessons = [
     "id": 2,
     "title": "Tensors and training with PyTorch",
     "track": "foundations",
-    "description": "Tensor shapes, automatic differentiation, and a complete training loop.",
+    "description": "Trace a batch through a PyTorch training loop. Track tensor shapes and see how autograd computes gradients.",
     "concept": "PyTorch records operations so gradients can be computed automatically. A training loop updates parameters; an evaluation loop measures predictions without updating them.",
     "objectives": [
       "Trace tensor shapes through a small network.",
@@ -130,7 +130,7 @@ export const lessons = [
     "id": 3,
     "track": "transformer",
     "title": "Text and images become vectors",
-    "description": "Text tokens, image patches, embeddings, and sequence length.",
+    "description": "Compare text tokens with image patches. See how vocabulary and patch size change the length of an embedding sequence.",
     "concept": "A text token and an image patch have different meanings, but both can be represented as a vector in a sequence.",
     "objectives": [
       "Trace text through tokenization and embedding.",
@@ -150,7 +150,7 @@ export const lessons = [
     "id": 4,
     "track": "transformer",
     "title": "Attention, one operation at a time",
-    "description": "Queries, keys, values, similarity scores, and softmax.",
+    "description": "Compute query–key scores, scale them and apply softmax. Use the resulting weights to mix value vectors.",
     "concept": "Attention computes a weighted combination of value vectors. The weights depend on comparisons between a query and the keys.",
     "objectives": [
       "Calculate attention on a small numerical example.",
@@ -169,7 +169,7 @@ export const lessons = [
     "id": 5,
     "track": "transformer",
     "title": "Masks and multiple heads",
-    "description": "Causal visibility, parallel attention heads, and cross-attention.",
+    "description": "Trace which tokens a causal mask hides. Compare attention heads and see how cross-attention links two sequences.",
     "concept": "A mask controls which positions can contribute. Multiple heads apply different learned projections before their outputs are combined.",
     "objectives": [
       "Explain causal versus bidirectional attention.",
@@ -188,7 +188,7 @@ export const lessons = [
     "id": 6,
     "track": "transformer",
     "title": "Build a Transformer block",
-    "description": "Attention, feed-forward layers, residual paths, and normalization.",
+    "description": "Connect attention and feed-forward layers with residual paths and normalization. Trace how an induction head can predict m after z in ‘z m r … z’.",
     "concept": "A Transformer block combines communication between positions with transformations applied to each position.",
     "objectives": [
       "Assemble a block from attention and feed-forward components.",
@@ -211,7 +211,7 @@ export const lessons = [
     "id": 7,
     "track": "transformer",
     "title": "Positions, depth, and computation",
-    "description": "Positional information, stacked blocks, and attention cost.",
+    "description": "See how position encodings represent word order. Work out why doubling sequence length quadruples the number of attention scores per head.",
     "concept": "Models need a way to represent position. Increasing sequence length also increases the size of a full attention matrix.",
     "objectives": [
       "Explain why positional information is needed.",
@@ -231,7 +231,7 @@ export const lessons = [
     "id": 8,
     "track": "models",
     "title": "A Transformer that writes",
-    "description": "Causal language modeling, next-token targets, and sampling.",
+    "description": "Shift a sequence to create next-token targets. Compare how greedy decoding and temperature sampling choose the next token.",
     "concept": "A language model predicts a distribution over the next token. Generation repeatedly feeds the growing sequence back into the model.",
     "objectives": [
       "Construct correctly shifted next-token targets.",
@@ -250,7 +250,7 @@ export const lessons = [
     "id": 9,
     "track": "models",
     "title": "A Transformer that sees",
-    "description": "Vision Transformers, patch embeddings, and visual recognition.",
+    "description": "Follow an image from patches to a class prediction. Identify which parts of a language Transformer a Vision Transformer can reuse.",
     "concept": "A Vision Transformer processes image patches as a sequence. Its output head and learning target determine the task.",
     "objectives": [
       "Trace a patch sequence through a visual Transformer.",
@@ -268,7 +268,7 @@ export const lessons = [
     "id": 10,
     "title": "Align images and text",
     "track": "models",
-    "description": "Contrastive learning, shared embeddings, image–text similarity, and retrieval.",
+    "description": "Learn how contrastive training brings matching captions and images closer together. Use cosine similarity to rank images for a query.",
     "concept": "An image encoder and a text encoder can learn comparable representations. Similarity supports retrieval, while retrieval quality must be checked on labeled queries.",
     "objectives": [
       "Explain matched and mismatched image–text pairs in contrastive learning.",
@@ -286,7 +286,7 @@ export const lessons = [
     "id": 11,
     "title": "Ask a model about an image",
     "track": "models",
-    "description": "Visual encoders, language-model connections, visual instructions, and grounding.",
+    "description": "Trace how visual features reach a language model. Separate claims supported by the image from details the model inferred.",
     "concept": "A vision–language model generates an answer from an image and text. Its answer may contain claims that are not supported by the visible evidence.",
     "objectives": [
       "Trace an image and question through a vision–language architecture.",
@@ -304,7 +304,7 @@ export const lessons = [
     "id": 12,
     "track": "agents",
     "title": "Give an LLM tools",
-    "description": "Tool schemas, structured arguments, execution, and observations.",
+    "description": "Follow a tool call from the model’s JSON arguments through Python validation and execution. Feed the observation back to the LLM.",
     "concept": "The model proposes a tool call; application code validates and executes it. The result becomes a new observation for the next decision.",
     "objectives": [
       "Define a tool with explicit inputs and outputs.",
@@ -324,7 +324,7 @@ export const lessons = [
     "id": 13,
     "track": "agents",
     "title": "Plan, remember, and stop",
-    "description": "Task decomposition, working state, replanning, and termination.",
+    "description": "Break a task into steps and track what the agent knows. Decide when to retry a failed call, revise the plan or stop.",
     "concept": "An agent needs a record of what has happened and a concrete way to decide whether to continue or stop.",
     "objectives": [
       "Compare a fixed workflow with dynamic action selection.",
@@ -343,7 +343,7 @@ export const lessons = [
     "id": 14,
     "track": "agents",
     "title": "Ground an agent in text and images",
-    "description": "Document retrieval, visual observations, and evidence-based actions.",
+    "description": "Combine document passages with visual observations. Trace each conclusion back to evidence and flag conflicts between sources.",
     "concept": "An agent can combine a language model with visual tools and a knowledge collection. Each observation should inform a subsequent action or conclusion.",
     "objectives": [
       "Connect retrieval and image inspection to an agent.",
@@ -363,7 +363,7 @@ export const lessons = [
     "id": 15,
     "track": "agents",
     "title": "Make agents verifiable",
-    "description": "Success criteria, retries, budgets, prompt injection, and failure recovery.",
+    "description": "Define success, set a tool budget and test recovery from misleading instructions in retrieved content. Compare the agent with a baseline.",
     "concept": "A plausible answer does not establish task completion. Check observable outcomes and account for the resources used.",
     "objectives": [
       "Define an acceptance test for a multi-step task.",
@@ -383,7 +383,7 @@ export const lessons = [
     "id": 16,
     "title": "Integrate, explain, and explore frontiers",
     "track": "integration",
-    "description": "Architecture synthesis and selected examples of diffusion, efficient adaptation, and emerging applications.",
+    "description": "Trace a multimodal agent from input to decision. Explore how diffusion models generate images and how small adapters can specialize a model.",
     "concept": "A small implemented component can explain a larger system. Frontier examples extend that understanding without requiring students to reproduce large-scale training.",
     "objectives": [
       "Explain the path from model representations to agent actions and evaluation.",

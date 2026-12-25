@@ -10,8 +10,8 @@
   <meta property="og:type" content="website">
   <title>Foundation Models & AI Agents · HUST</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=academic-1">
-  <link rel="stylesheet" href="styles.css?v=academic-5">
-  <script type="module" src="app.js?v=academic-7"></script>
+  <link rel="stylesheet" href="styles.css?v=academic-6">
+  <script type="module" src="app.js?v=academic-8"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -21,7 +21,7 @@
     </div>
   </header>
   <nav class="course-nav" aria-label="Main navigation"><div class="wrap">
-    <a href="#courses">Overview</a><a href="#lecturers">Lecturers</a><a href="#syllabus">Syllabus</a><a href="#assessment">Assessment</a><a href="#resources">Resources</a>
+    <a href="#courses">Overview</a><a href="#lecturers">Lecturers</a><a href="#syllabus">Schedule</a><a href="#assessment">Assessment</a><a href="#resources">Resources</a>
   </div></nav>
   <main id="main" class="wrap">
     <section id="courses" class="course-overview" aria-labelledby="course-title">
@@ -40,6 +40,7 @@
               </tbody>
             </table>
             <p class="lecture-room">Room 212, East Building 12</p>
+            <div class="schedule-links"><a href="#syllabus">Weekly lessons ↓</a><a href="#project-schedule">Project timeline ↓</a></div>
           </div>
         </div>
         <dl class="course-information">
@@ -75,22 +76,30 @@
     </section>
 
     <section id="syllabus" class="section" aria-labelledby="syllabus-title">
-      <div class="section-heading"><h2 id="syllabus-title">Syllabus: theory and practice</h2><span class="section-note">16 lessons · 2 periods each</span></div>
-      <p>Read across each row to connect a concept with its practical task. Select a lesson title for objectives, evidence to submit, and readings.</p>
+      <div class="section-heading"><h2 id="syllabus-title">Weekly schedule · Spring 2027</h2><a href="#project-schedule">Jump to weeks 9–16 ↓</a></div>
+      <p class="section-note"><span id="date-note"></span> Check the <a href="https://ugs.hust.edu.cn/info/1145/7424.htm">HUST academic calendar</a> for updates.</p>
+      <h3 class="schedule-heading">Weeks 1–8 · Theory</h3>
+      <p>Room 212, East Building 12 · Wuhan time (UTC+8)</p>
+      <p class="section-note">Select a lesson title for learning objectives, readings and what to submit.</p>
       <div class="syllabus-toolbar"><div class="filter-group" role="group" aria-label="Filter lessons by topic"><button class="filter active" data-filter="all" aria-pressed="true">All lessons</button><button class="filter" data-filter="foundations" aria-pressed="false">Foundations</button><button class="filter" data-filter="transformer" aria-pressed="false">Transformers</button><button class="filter" data-filter="models" aria-pressed="false">Language &amp; vision</button><button class="filter" data-filter="agents" aria-pressed="false">LLM agents</button><button class="filter" data-filter="integration" aria-pressed="false">Integration</button></div><p id="lesson-count" class="section-note" aria-live="polite">16 lessons · 32 teaching hours</p></div>
-      <table class="syllabus-table"><caption class="sr-only">Theory lessons and the corresponding practical work</caption><thead><tr><th scope="col">Lesson</th><th scope="col">Theory</th><th scope="col">Project preparation</th></tr></thead><tbody id="lesson-grid"></tbody></table>
+      <table class="syllabus-table" id="lesson-grid">
+        <caption class="sr-only">Theory lessons by week and date, in Wuhan time</caption>
+        <thead><tr><th scope="col">Date &amp; time</th><th scope="col">Lesson content</th><th scope="col">Project preparation</th></tr></thead>
+      </table>
       <noscript><p>Enable JavaScript to view the lesson sequence and details.</p></noscript>
       <p class="section-note syllabus-note" id="teaching-allocation">Foundations 4h · Transformers 10h · Language, vision &amp; multimodal 8h · LLM agents 8h · Integration 2h.</p>
       <p class="section-note syllabus-note">Core work emphasizes calculations, tensor shapes, implementation, and observable results. Lengthy derivations, diffusion training, and advanced adaptation are optional extensions.</p>
+      <h3 class="schedule-heading" id="project-schedule">Weeks 9–16 · Project design</h3>
+      <p>Four teaching hours per week. Class times and room will be announced separately.</p>
+      <p class="section-note">The provisional dates below cover each full week.</p>
+      <ol id="course-design-schedule" start="9"></ol>
       <details class="course-plan">
-        <summary>Preparation and course design</summary>
+        <summary>Preparation exercises and project requirements</summary>
         <h3>Four individual preparation exercises</h3>
         <p>Complete these during the theory course. The tasks in the lesson table are steps within these four submissions, not sixteen separate assignments.</p>
         <ul id="preparation-list"></ul>
         <h3>Common requirements, different applications</h3>
         <ul id="course-design-requirements"></ul>
-        <h3>Project schedule · Weeks 9–16</h3>
-        <ol id="course-design-schedule"></ol>
         <p>Preparation exercises count toward the theory grade. The project grade assesses application-specific integration, evaluation, reproducibility, and individual understanding; reused preparation work is not graded twice.</p>
       </details>
     </section>

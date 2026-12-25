@@ -19,6 +19,8 @@ The lecture schedule follows the HUST course timetable dated 24 December 2026 an
 
 ## Website
 
+The [weekly schedule](https://vibe-hust.github.io/llm_lesson/#syllabus) shows 16 lectures and eight project milestones. Lecture dates and week ranges assume Monday, February 22, 2027 as the start of week 1, pending confirmation against the [academic calendar](https://ugs.hust.edu.cn/info/1145/7424.htm). The project meeting times and room are still unknown. Edit `dist/schedule.js` to update the calendar, then run `node scripts/export-syllabus.mjs` to regenerate the syllabus and `npm run check` to verify it.
+
 The website is buildless HTML, CSS, and JavaScript in `dist/`. GitHub Actions validates the content and publishes this directory to GitHub Pages when `main` changes. The website and its mock browser exercises need no API credentials or paid services. Live model access for coursework is provided separately by the teaching team.
 
 ```sh

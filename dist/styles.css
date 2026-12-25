@@ -61,7 +61,7 @@ code { font-family: var(--mono); }
 .lecture-schedule th { font-weight: 600; color: var(--ink); }
 .lecture-schedule td:first-of-type { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .lecture-schedule td:last-child { color: var(--muted); text-align: right; }
-.overview-links { display: flex; gap: 16px 28px; flex-wrap: wrap; margin-top: 20px; font-size: 14px; }
+.schedule-links { display: flex; gap: 4px 20px; flex-wrap: wrap; margin-top: 8px; font-size: 14px; }
 .course-information { margin: 0; padding: 0 0 0 24px; border-left: 1px solid var(--line); font-size: 14px; }
 .course-information > div + div { margin-top: 12px; }
 .course-information dt { font-weight: 600; color: var(--ink); }
@@ -95,24 +95,34 @@ code { font-family: var(--mono); }
 .lecturer-contact { display: inline-block; margin-top: 10px; font-size: 14px; overflow-wrap: anywhere; }
 
 /* The paired syllabus keeps the concept and its practical task in the same row. */
-.syllabus-toolbar { margin: 24px 0 16px; }
-.filter-group { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.schedule-heading { margin: 26px 0 6px; font-size: 20px; }
+#syllabus p + .section-note { margin-top: 4px; }
+.syllabus-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin: 18px 0; }
+.filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
 .filter { border: 1px solid var(--line); padding: 7px 12px; background: #fff; border-radius: 3px; font-size: 14px; line-height: 1.5; }
 .filter:hover { background: var(--cream); }
 .filter[aria-pressed=true] { color: var(--accent); border-color: var(--accent); background: var(--accent-light); }
 .syllabus-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 14px; line-height: 1.65; }
-.syllabus-table thead th { padding: 12px 16px; text-align: left; font-weight: 600; background: var(--cream); border-bottom: 1px solid var(--line); }
-.syllabus-table thead th:first-child { width: 80px; }
-.syllabus-table thead th:nth-child(2) { width: 44%; }
+.syllabus-table thead th { padding: 10px 16px; text-align: left; font-weight: 600; border-bottom: 1px solid var(--line); }
+.syllabus-table thead th:first-child { width: 150px; }
+.syllabus-table thead th:nth-child(2) { width: 40%; }
 .syllabus-table tbody td, .syllabus-table tbody th { padding: 17px 16px; vertical-align: top; text-align: left; border-bottom: 1px solid var(--line); }
 .syllabus-table tbody th { font-weight: 400; }
-.lesson-number { color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; }
-.lesson-number span { display: block; font-size: 12px; margin-top: 3px; }
+.syllabus-table .week-row th { background: var(--cream); padding-block: 9px; color: var(--ink); font-size: 15px; }
+.week-row strong { display: inline-block; width: 146px; }
+.lesson-date { font-variant-numeric: tabular-nums; }
+.lesson-date time { font-weight: 600; color: var(--ink); }
+.lesson-date span, .lesson-date small { display: block; white-space: nowrap; }
+.lesson-date small { font-size: 13px; color: var(--muted); }
 .lesson-title { display: block; padding: 0; background: none; border: 0; color: var(--accent); text-align: left; font: 400 16px/1.45 var(--heading); }
 .lesson-title:hover { text-decoration: underline; text-underline-offset: 3px; }
 .lesson-theory p { margin-top: 6px; }
-.lesson-topic, .lesson-lab { display: block; margin-top: 8px; color: var(--muted); font-size: 12px; }
+.lesson-lab { display: block; margin-top: 8px; color: var(--muted); font-size: 13px; }
 .syllabus-note { margin-top: 16px; }
+#course-design-schedule { margin: 16px 0; padding: 0; list-style: none; font-size: 14px; }
+#course-design-schedule li { display: grid; grid-template-columns: 150px 1fr; border-top: 1px solid var(--line); padding: 14px 16px; }
+#course-design-schedule li:last-child { border-bottom: 1px solid var(--line); }
+.project-week span { display: block; color: var(--muted); }
 .course-plan { margin-top: 22px; font-size: 14px; }
 .course-plan > summary { cursor: pointer; color: var(--accent); font-size: 16px; }
 .course-plan h3 { margin: 22px 0 10px; }
@@ -244,7 +254,7 @@ dialog::backdrop { background: #161a2166; }
   .studio-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 700px) {
-  html { scroll-padding-top: 110px; }
+  html { scroll-padding-top: 60px; }
   .wrap { width: calc(100% - 40px); }
   .header-source { font-size: 13px; }
   .course-nav .wrap { gap: 0 22px; }
@@ -266,10 +276,13 @@ dialog::backdrop { background: #161a2166; }
   .filter { font-size: 13px; padding: 7px 9px; }
   .syllabus-table, .syllabus-table tbody { display: block; width: 100%; }
   .syllabus-table thead { display: none; }
-  .syllabus-table tr { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 8px 14px; padding: 18px 0; border-top: 1px solid var(--line); }
+  .syllabus-table tr { display: grid; gap: 8px; padding: 16px 0; border-top: 1px solid var(--line); }
   .syllabus-table tbody td, .syllabus-table tbody th { display: block; padding: 0; border: 0; }
-  .syllabus-table .lesson-number { grid-row: 1 / 3; }
-  .lesson-practice { grid-column: 2; }
+  .syllabus-table .week-row { padding: 0; }
+  .syllabus-table .week-row th { padding: 8px 10px; }
+  .week-row strong { width: auto; margin-right: 8px; }
+  .syllabus-table td.lesson-date, .project-week { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
+  #course-design-schedule li { grid-template-columns: 1fr; gap: 6px; padding-inline: 0; }
   .lesson-practice::before { content: 'Project preparation'; display: block; color: var(--ink); font-weight: 600; font-size: 13px; margin: 4px 0; }
   .lesson-lab { margin-top: 5px; }
   .project-tabs button { font-size: 13px; padding: 10px 8px; }
@@ -286,12 +299,21 @@ dialog::backdrop { background: #161a2166; }
   dialog { padding: 22px 18px; }
   #dialog-content h2 { font-size: 22px; }
 }
+@media (max-width: 460px) {
+  .course-nav .wrap { width: calc(100% - 24px); justify-content: space-between; gap: 0 8px; }
+  .course-nav a { font-size: 13px; }
+}
+@media (max-width: 366px) {
+  html { scroll-padding-top: 96px; }
+  .course-nav .wrap { justify-content: center; gap: 0 24px; }
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print {
   .course-nav, .header-source, .examples-section, .filter-group, .project-tabs, .resource-toggle, dialog { display: none !important; }
   .wrap { width: 100%; }
   .section { margin-top: 24px; padding-top: 18px; }
-  .study-guide, .resource, .course-detail { break-inside: avoid; }
+  .study-guide, .resource, .course-detail, .syllabus-table tr, #course-design-schedule li { break-inside: avoid; }
+  .syllabus-table .week-row { break-after: avoid; }
   a { color: #222; }
   .site-footer { background: #fff; }
 }

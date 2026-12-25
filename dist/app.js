@@ -1,4 +1,5 @@
-import { lessons, tracks, resources, preparations, projectRequirements, milestones } from './content.js?v=spring-2027-5';
+import { lessons, tracks, resources, preparations, projectRequirements, milestones } from './content.js?v=spring-2027-6';
+import { lectureSlot, weekRange, weekTopics, dateNote } from './schedule.js?v=spring-2027-1';
 import { attentionWeights, attentionExamples } from './attention.js';
 
 const $ = selector => document.querySelector(selector);
@@ -6,24 +7,39 @@ const $$ = selector => [...document.querySelectorAll(selector)];
 const resourceById = id => resources.find(resource => resource.id === id);
 const padded = value => String(value).padStart(2, '0');
 
-const meetings = $$('#schedule tr').map(row => ({
-  day: row.cells[0].textContent,
-  time: row.cells[1].textContent,
-}));
-function lectureSlot(id) {
-  return { week: Math.ceil(id / meetings.length), ...meetings[(id - 1) % meetings.length] };
+$('#date-note').textContent = dateNote;
+
+function lessonRow(lesson, slot) {
+  return `<tr data-track="${lesson.track}">
+    <td class="lesson-date">
+      <time datetime="${slot.iso}">${slot.day.slice(0, 3)}, ${slot.date}</time>
+      <span>${slot.time}</span>
+      <small>Periods ${slot.periods}</small>
+    </td>
+    <th scope="row" class="lesson-theory">
+      <button class="lesson-title" data-lesson="${lesson.id}" aria-haspopup="dialog" aria-label="Lesson ${lesson.id}: ${lesson.title}">${padded(lesson.id)}. ${lesson.title}</button>
+      <p>${lesson.description}</p>
+    </th>
+    <td class="lesson-practice"><p>${lesson.practice}</p><span class="lesson-lab">${lesson.lab}</span></td>
+  </tr>`;
 }
 
 function renderLessons(filter = 'all') {
   const selected = lessons.filter(lesson => filter === 'all' || lesson.track === filter);
   $('#lesson-count').textContent = `${selected.length} ${selected.length === 1 ? 'lesson' : 'lessons'} · ${selected.reduce((sum, item) => sum + item.hours, 0)} teaching hours`;
-  $('#lesson-grid').innerHTML = selected.map(lesson => {
-    const { week, day } = lectureSlot(lesson.id);
-    return `<tr data-track="${lesson.track}">
-    <td class="lesson-number">${padded(lesson.id)}<span>Week ${week}</span><span>${day.slice(0, 3)}</span></td>
-    <th scope="row" class="lesson-theory"><button class="lesson-title" data-lesson="${lesson.id}" aria-haspopup="dialog" aria-label="Lesson ${lesson.id}: ${lesson.title}">${lesson.title}</button><p>${lesson.description}</p><span class="lesson-topic">${tracks[lesson.track].label}</span></th>
-    <td class="lesson-practice"><p>${lesson.practice}</p><span class="lesson-lab">${lesson.lab}</span></td></tr>`;
-  }).join('');
+  const grid = $('#lesson-grid');
+  grid.querySelectorAll('tbody').forEach(body => body.remove());
+  const weeks = new Map();
+  for (const lesson of selected) {
+    const slot = lectureSlot(lesson.id);
+    if (!weeks.has(slot.week)) weeks.set(slot.week, []);
+    weeks.get(slot.week).push(lessonRow(lesson, slot));
+  }
+  for (const [week, rows] of weeks) {
+    grid.createTBody().innerHTML = `
+      <tr class="week-row"><th scope="rowgroup" colspan="3"><strong>Week ${week}</strong> ${weekTopics[week - 1]}</th></tr>
+      ${rows.join('')}`;
+  }
   $$('[data-lesson]').forEach(button => button.addEventListener('click', () => openLesson(Number(button.dataset.lesson))));
 }
 $$('[data-filter]').forEach(button => button.addEventListener('click', () => {
@@ -38,8 +54,8 @@ function showLesson(id) {
   currentLesson = id;
   const lesson = lessons.find(item => item.id === id);
   const studyGuide = lesson.guide;
-  const { week, day, time } = lectureSlot(id);
-  $('#dialog-eyebrow').textContent = `Lesson ${padded(id)} · Week ${week} · ${day} ${time} · ${$('.lecture-room').textContent}`;
+  const { week, day, date, time } = lectureSlot(id);
+  $('#dialog-eyebrow').textContent = `Lesson ${padded(id)} · Week ${week} · ${day}, ${date}, 2027 · ${time} · ${$('.lecture-room').textContent}`;
   $('#dialog-content').innerHTML = `<h2 id="dialog-title">${lesson.title}</h2><p>${lesson.description}</p>
     ${studyGuide ? `<div class="dialog-section"><a href="lessons/${studyGuide}.html">Open the detailed study guide →</a></div>` : ''}
     <div class="dialog-section"><h3>The essential idea</h3><p>${lesson.concept}</p></div>
@@ -73,7 +89,10 @@ renderLessons();
 $('#teaching-allocation').textContent = Object.values(tracks).map(track => `${track.label} ${track.hours}h`).join(' · ');
 $('#preparation-list').innerHTML = preparations.map(item => `<li><strong>${item.id}. ${item.title}</strong> <span class="section-note">Lessons ${padded(item.lessons[0])}–${padded(item.lessons.at(-1))}</span><p>${item.deliverable}</p><p class="section-note">Course-design connection: ${item.projectUse}</p></li>`).join('');
 $('#course-design-requirements').innerHTML = projectRequirements.map(item => `<li>${item}</li>`).join('');
-$('#course-design-schedule').innerHTML = milestones.map(([week, title, description]) => `<li><strong>Week ${week} · ${title}.</strong> ${description}</li>`).join('');
+$('#course-design-schedule').innerHTML = milestones.map(([week, title, description]) => `<li>
+  <div class="project-week"><strong>Week ${week}</strong> <span>${weekRange(week)}</span></div>
+  <div><strong>${title}</strong><p>${description}</p></div>
+</li>`).join('');
 
 let attentionMode = 'text';
 let queryIndex = 2;

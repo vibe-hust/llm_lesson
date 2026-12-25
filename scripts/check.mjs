@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { lessons, resources, tracks, projects, preparations, milestones } from '../dist/content.js';
+import { lectureSlot, weekRange, weekTopics, dateNote } from '../dist/schedule.js';
 import { attentionWeights, attentionExamples } from '../dist/attention.js';
 import { ENABLE_PYTHON_EXERCISES } from '../dist/config.js';
 
@@ -78,7 +79,21 @@ assert.ok(timetable, 'Missing the lecture timetable');
 const sessions = [...timetable.matchAll(/<tr>(.*?)<\/tr>/gs)].map(row => row[1].replace(/<[^>]+>/g, ''));
 assert.deepEqual(sessions, ['Tuesday14:00–15:35Periods 5–6', 'Friday10:10–11:50Periods 3–4']);
 assert.equal(lessons.length, sessions.length * 8);
+assert.equal(weekTopics.length, 8);
+assert.ok(syllabus.includes(dateNote));
+for (const lesson of lessons) {
+  const { week, day, date, iso, time, periods } = lectureSlot(lesson.id);
+  const expected = new Date(Date.UTC(2027, 1, 23 + Math.floor((lesson.id - 1) / 2) * 7 + (lesson.id % 2 ? 0 : 3)));
+  assert.equal(iso, expected.toISOString().slice(0, 10));
+  assert.equal(week, Math.ceil(lesson.id / 2));
+  assert.equal(day + time + 'Periods ' + periods, sessions[(lesson.id - 1) % 2]);
+  assert.ok(syllabus.includes(`Week ${week} · ${day}, ${date}, 2027 · ${time} · Periods ${periods}`));
+}
 assert.deepEqual(milestones.map(([week]) => week), [9, 10, 11, 12, 13, 14, 15, 16]);
+assert.equal(weekRange(9), 'Apr 19–25');
+assert.equal(weekRange(15), 'May 31–Jun 6');
+assert.equal(weekRange(16), 'Jun 7–13');
+for (const [week, title] of milestones) assert.ok(syllabus.includes(`Week ${week} · ${weekRange(week)} · ${title}`));
 for (const label of ['14:00–15:35', '10:10–11:50', 'Room 212, East Building 12']) {
   assert.ok(syllabus.includes(label), `Syllabus missing ${label}`);
 }

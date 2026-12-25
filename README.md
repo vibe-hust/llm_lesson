@@ -55,6 +55,7 @@ The same files run locally with Python 3.9 or later, using only the standard lib
 
 ```sh
 python3 dist/exercises/transformer_fundamentals.py
+python3 dist/exercises/autoregression_and_diffusion.py
 python3 dist/exercises/llm_agents.py
 ```
 

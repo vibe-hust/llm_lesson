@@ -1,4 +1,4 @@
-"""Lesson 6. Rank candidate copying heads in the released Python model on a CPU."""
+"""Lesson 7. Rank candidate copying heads in the released Python model on a CPU."""
 
 import argparse
 import json

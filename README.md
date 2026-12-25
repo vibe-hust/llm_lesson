@@ -7,6 +7,8 @@ A public course website for two connected courses at HUST's School of Software E
 
 The courses serve the 2025 AI Large Model Experimental Class in spring 2027. Theory (SSE0017) runs in weeks 1–8. Lectures meet on Tuesdays, 14:00–15:35 (periods 5–6), and Fridays, 10:10–11:50 (periods 3–4), in Room 212, East Building 12, Wuhan time (UTC+8). The project course (SSE0018) follows in weeks 9–16. Each course has 32 teaching hours and 2 credits. Teams have three students.
 
+[PowerPoint slides and speaker notes](slides/README.md) cover all 16 lectures and eight project workshops in Chinese. The index includes both complete courses, individual sessions and runnable examples.
+
 ## Course design
 
 The 16 lessons allocate 4 teaching hours to foundations, 8 to Transformers and autoregressive modeling, 4 to pre-training and alignment, 4 to vision and diffusion, 4 to inference and reasoning, and 8 to LLM agents. Students know Python but are not assumed to have neural-network or PyTorch experience. The required depth is understand and implement; automatic differentiation is used for training and lengthy derivations are optional.

@@ -550,7 +550,11 @@ Four teaching hours per week. Dates show provisional week ranges. Class times an
 
 The two courses receive separate grades. Preparation exercises assess individual implementation and experimental evidence. Project assessment covers application-specific integration, evaluation, reproducibility, and individual understanding; reused preparation work is not graded twice.
 
-**Theory course:** three individual assignments (A–C) make up 100% of the grade. Submit code, results and an explanation of your findings. The weight of each assignment will be announced separately.
+**Theory course:** three individual assignments (A–C) make up 100% of the grade. Submit code, results and an explanation of your findings.
+
+- A. Transformer fundamentals — 30%
+- B. Language and vision models — 35%
+- C. Multimodal agent and evaluation — 35%
 
 **Project course:** system implementation 25%; evaluation and failure analysis 25%; engineering and reproducibility 15%; individual defense and live modification 35%.
 

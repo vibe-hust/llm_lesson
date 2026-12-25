@@ -54,6 +54,7 @@ export const resources = [
 export const preparations = [
   {
     "id": "A",
+    "weight": 30,
     "title": "Transformer fundamentals",
     "lessons": [
       1,
@@ -66,6 +67,7 @@ export const preparations = [
   },
   {
     "id": "B",
+    "weight": 35,
     "title": "Language and vision models",
     "lessons": [
       5,
@@ -80,6 +82,7 @@ export const preparations = [
   },
   {
     "id": "C",
+    "weight": 35,
     "title": "Multimodal agent and evaluation",
     "lessons": [
       11,

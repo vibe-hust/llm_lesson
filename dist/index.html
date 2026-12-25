@@ -11,7 +11,7 @@
   <title>Foundation Models & AI Agents · HUST</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=academic-1">
   <link rel="stylesheet" href="styles.css?v=academic-6">
-  <script type="module" src="app.js?v=academic-10"></script>
+  <script type="module" src="app.js?v=academic-11"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -109,9 +109,8 @@
       <div class="assessment-grid">
         <article>
           <h3>Theory course</h3>
-          <p>Three individual assignments make up 100% of your grade. Submit code, results and a short explanation for each.</p>
-          <ul id="graded-assignments"></ul>
-          <p>The weight of each assignment will be announced separately.</p>
+          <table class="grade-table"><caption class="sr-only">Theory course grading</caption><tbody id="graded-assignments"></tbody></table>
+          <p class="assessment-note">All three assignments are individual. Submit your code, results and a short explanation for each.</p>
         </article>
         <article><h3>Project course</h3><table class="grade-table"><caption class="sr-only">Project course grading</caption><tbody><tr><th scope="row">System implementation</th><td>25%</td></tr><tr><th scope="row">Experiments &amp; failure analysis</th><td>25%</td></tr><tr><th scope="row">Engineering &amp; reproducibility</th><td>15%</td></tr><tr><th scope="row">Individual defense &amp; live modification</th><td>35%</td></tr></tbody></table></article>
       </div>

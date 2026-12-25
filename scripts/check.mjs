@@ -30,6 +30,8 @@ for (const lesson of lessons) {
   for (const id of lesson.reads) assert.ok(resources.some(resource => resource.id === id), `Missing resource ${id}`);
 }
 assert.deepEqual(preparations.map(item => item.id), ['A', 'B', 'C']);
+assert.deepEqual(preparations.map(item => item.weight), [30, 35, 35]);
+assert.equal(preparations.reduce((total, item) => total + item.weight, 0), 100);
 assert.deepEqual(preparations.flatMap(item => item.lessons), lessons.map(lesson => lesson.id));
 for (const preparation of preparations) {
   for (const id of preparation.lessons) assert.equal(lessons.find(lesson => lesson.id === id)?.preparation, preparation.id);

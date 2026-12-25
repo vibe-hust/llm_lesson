@@ -29,7 +29,7 @@
         <p class="eyebrow">LLM agents</p>
         <h1>LLM agents: tools, state, and control</h1>
         <p class="lesson-lead">Give a model a task, a few tools, and a way to observe the results. Keep the loop small enough to trace, test, and stop.</p>
-        <p class="lesson-meta-line">Companion to lessons 13–16 · Preparation exercise D<br>Prerequisites: Python functions, dictionaries, loops, and basic model inference</p>
+        <p class="lesson-meta-line">Companion to lessons 13–16 · Preparation exercise C<br>Prerequisites: Python functions, dictionaries, loops, and basic model inference</p>
       </header>
 
       <section aria-labelledby="goals">
@@ -142,7 +142,7 @@ Tool calls: 2</code></pre>
 
       <section aria-labelledby="project">
         <h2 id="project">Take this into the project course</h2>
-        <p>Submit a successful trace, a missing-evidence trace, a rejected call, and a budget stop. For each trace, identify the action, observation, and stopping condition. This is the starting point for preparation exercise D.</p>
+        <p>Practice tracing a successful call, missing evidence, a rejected call and a budget stop. For each trace, identify the action, observation, and stopping condition. For exercise C, submit one success and one failure with your baseline comparison and retest.</p>
         <p>For the multimodal software assistant, replace the catalog with course documents and add a tool that inspects a screenshot using a vision-capable model. Preserve the image source and its observation in the trace, so you can distinguish visual evidence from a generated explanation.</p>
         <p>Connect a real LLM through the policy interface only after the controller passes the small tests. Compare a direct model response, a fixed workflow, and your agent on the same tasks, with comparable evidence access and explicit budgets. Report task success and cost alongside at least one failure analysis.</p>
         <p><strong>Exit check:</strong> point to the exact line that executes a tool, the place where its observation enters state, and the rule that stops a repeating policy. Explain what would change if the policy were a live LLM.</p>

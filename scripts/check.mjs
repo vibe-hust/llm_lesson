@@ -29,7 +29,8 @@ for (const lesson of lessons) {
   if (lesson.guide) await access(path.join(root, 'dist/lessons', `${lesson.guide}.html`));
   for (const id of lesson.reads) assert.ok(resources.some(resource => resource.id === id), `Missing resource ${id}`);
 }
-assert.equal(preparations.length, 4);
+assert.deepEqual(preparations.map(item => item.id), ['A', 'B', 'C']);
+assert.deepEqual(preparations.flatMap(item => item.lessons), lessons.map(lesson => lesson.id));
 for (const preparation of preparations) {
   for (const id of preparation.lessons) assert.equal(lessons.find(lesson => lesson.id === id)?.preparation, preparation.id);
 }

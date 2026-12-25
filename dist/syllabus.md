@@ -47,7 +47,7 @@ Students will implement attention and assemble a Transformer block. They will di
 
 ## Lesson sequence
 
-Sixteen lessons of two teaching hours each. Each practical task contributes to one of four individual preparation exercises, rather than creating a separate assignment for every lesson. The final lesson turns a failed evaluation into a test for the team project.
+Sixteen lessons of two teaching hours each. Combine the practice from each group of lessons into one assignment. The final lesson turns a failed evaluation into a test for the team project.
 
 ### 01. How a neural network learns
 
@@ -68,7 +68,7 @@ Follow one prediction from loss to gradient to parameter update. Use held-out da
 
 **Evidence:** An annotated learning curve and an explanation of one failed training run.
 
-**Preparation exercise:** A · Foundations and attention
+**Preparation exercise:** A · Transformer fundamentals
 
 **Connection to course design:** Separate development cases from evaluation cases when defining the project baseline.
 
@@ -95,7 +95,7 @@ Builds on lessons 1.
 
 **Evidence:** A working loop, a tensor-shape trace, and an explanation of training versus evaluation.
 
-**Preparation exercise:** A · Foundations and attention
+**Preparation exercise:** A · Transformer fundamentals
 
 **Connection to course design:** Write small component checks and distinguish model inference from model training.
 
@@ -122,7 +122,7 @@ Builds on lessons 2.
 
 **Evidence:** An annotated shape diagram and a hand calculation that agrees with the program.
 
-**Preparation exercise:** A · Foundations and attention
+**Preparation exercise:** A · Transformer fundamentals
 
 **Connection to course design:** Estimate how many text tokens and image patches a request needs.
 
@@ -149,7 +149,7 @@ Builds on lessons 3.
 
 **Evidence:** The two attention matrices, a shape trace and a test for future-token leakage.
 
-**Preparation exercise:** A · Foundations and attention
+**Preparation exercise:** A · Transformer fundamentals
 
 **Connection to course design:** Reuse the tested block for language and vision. Keep the visibility test as a regression check.
 
@@ -177,7 +177,7 @@ Builds on lessons 4.
 
 **Evidence:** One probability calculation, the target shift and two continuations from a tiny language model.
 
-**Preparation exercise:** B · One block, text and images
+**Preparation exercise:** B · Language and vision models
 
 **Connection to course design:** Choose a decoding policy and an output limit for tool arguments.
 
@@ -204,7 +204,7 @@ Builds on lessons 5.
 
 **Evidence:** A marked validation example and a short justification based on the curve, including one limit of extrapolation.
 
-**Preparation exercise:** B · One block, text and images
+**Preparation exercise:** B · Language and vision models
 
 **Connection to course design:** Check for overlap between development and evaluation data before comparing model sizes.
 
@@ -231,7 +231,7 @@ Builds on lessons 5, 6.
 
 **Evidence:** Compare the candidate heads predicted from weights with the authors’ measured copying scores. Explain one mismatch or agreement.
 
-**Preparation exercise:** B · One block, text and images
+**Preparation exercise:** B · Language and vision models
 
 **Connection to course design:** Test whether demonstrations change tool choices while the model stays fixed.
 
@@ -258,7 +258,7 @@ Builds on lessons 6, 7.
 
 **Evidence:** A labeled example pair and a case where an answer follows the requested format but gives an incorrect result.
 
-**Preparation exercise:** B · One block, text and images
+**Preparation exercise:** B · Language and vision models
 
 **Connection to course design:** Check structured tool arguments in code even when a model follows the requested format.
 
@@ -286,7 +286,7 @@ Builds on lessons 3, 4, 6.
 
 **Evidence:** A small image classification run and a comparison with the autoregressive model. Keep the retrieval results for exercise C.
 
-**Preparation exercise:** B · One block, text and images
+**Preparation exercise:** B · Language and vision models
 
 **Connection to course design:** Choose an image encoder and inspect what the top retrieved match actually supports.
 
@@ -314,7 +314,7 @@ Builds on lessons 5, 9.
 
 **Evidence:** A worked noising step and a two-row comparison of inputs, training targets and sampling. No image model training is required.
 
-**Preparation exercise:** C · Visual evidence and inference
+**Preparation exercise:** B · Language and vision models
 
 **Connection to course design:** Label generated illustrations separately from observed images when checking evidence.
 
@@ -342,7 +342,7 @@ Builds on lessons 5, 9.
 
 **Evidence:** Two memory estimates with units and a timing comparison that names the device or service used.
 
-**Preparation exercise:** C · Visual evidence and inference
+**Preparation exercise:** C · Multimodal agent and evaluation
 
 **Connection to course design:** Set context, latency and output budgets for the agent. Account for memory beyond the weights.
 
@@ -369,7 +369,7 @@ Builds on lessons 8, 11.
 
 **Evidence:** An accuracy and token-count table. Identify one visual reading error or calculation error and explain how you isolated it.
 
-**Preparation exercise:** C · Visual evidence and inference
+**Preparation exercise:** C · Multimodal agent and evaluation
 
 **Connection to course design:** Decide which cases warrant verification and when a missing observation requires a new tool call.
 
@@ -396,7 +396,7 @@ Builds on lessons 8, 12.
 
 **Evidence:** Tool schemas and two execution traces showing what the controller accepted or rejected.
 
-**Preparation exercise:** D · Build and evaluate an agent
+**Preparation exercise:** C · Multimodal agent and evaluation
 
 **Connection to course design:** Reuse the controller and replace the example tools with application-specific functions.
 
@@ -423,7 +423,7 @@ Builds on lessons 9, 13.
 
 **Evidence:** Two evidence-linked answers and a short diagnosis of a retrieval or grounding failure.
 
-**Preparation exercise:** D · Build and evaluate an agent
+**Preparation exercise:** C · Multimodal agent and evaluation
 
 **Connection to course design:** Cite a passage or an observed image region for each important claim.
 
@@ -450,7 +450,7 @@ Builds on lessons 13, 14.
 
 **Evidence:** One normal trace and two failure traces with state updates, tool counts and stop reasons.
 
-**Preparation exercise:** D · Build and evaluate an agent
+**Preparation exercise:** C · Multimodal agent and evaluation
 
 **Connection to course design:** Test recovery without allowing retrieved content to override the controller’s rules.
 
@@ -477,20 +477,19 @@ Builds on lessons 11, 12, 15.
 
 **Evidence:** A baseline comparison, a failure diagnosis and one proposed acceptance test for the team project.
 
-**Preparation exercise:** D · Build and evaluate an agent
+**Preparation exercise:** C · Multimodal agent and evaluation
 
 **Connection to course design:** Carry the cases and evaluation method into the project. The project grade covers new integration and evaluation work.
 
 **Reading:** [Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents); [ReAct](https://arxiv.org/abs/2210.03629).
 
-## Four individual preparation exercises
+## Three individual assignments
 
 Complete these during the theory course. Reuse components and methods during course design, but do not count the same submitted work toward both course grades.
 
-- **A: Foundations and attention (lessons 1–4).** A training-loop check, tensor-shape annotations, hand-calculated attention and tests for causal masking. Course-design connection: Model reasoning, component checks, and evaluation discipline.
-- **B: One block, text and images (lessons 5–9).** Use the same block for next-token prediction and image classification. Compare the targets and masks. Include the Lesson 7 weight-space result and explain what changes during pre-training, post-training and prompting. Course-design connection: Architecture explanations and informed choices about model inputs and context.
-- **C: Visual evidence and inference (lessons 10–12).** A short AR and diffusion comparison, image–text retrieval results and a visual question-answering check. Compare accuracy, latency and token costs on the same examples. Course-design connection: Choose evidence tools and select an inference budget based on observed errors.
-- **D: Build and evaluate an agent (lessons 13–16).** A two-tool controller, source-linked observations, stop rules, success and failure traces and a baseline comparison. Course-design connection: A controller and evaluation harness ready for application-specific integration.
+- **A: Transformer fundamentals (lessons 1–4).** Check one training step, calculate attention by hand and test your Transformer block. Change the last token and show whether earlier outputs change with and without a causal mask. Course-design connection: Turn your checks into acceptance tests for the project baseline.
+- **B: Language and vision models (lessons 5–10).** Reuse your block for next-token prediction and image classification. Compare the inputs, masks and losses. Include your Lesson 7 induction-head reproduction and one worked denoising step to contrast diffusion with autoregressive generation. Course-design connection: Use your comparison to justify which model should handle each input.
+- **C: Multimodal agent and evaluation (lessons 11–16).** Connect text retrieval and image inspection to an agent with input checks and stop rules. Compare it with direct answers on the same cases. Report success, evidence support, latency and token use. Show one success and one failure, then fix and retest the failure. Course-design connection: Reuse the tool interfaces, evidence checks and regression tests in your team application.
 
 ## Common course-design requirements
 
@@ -551,7 +550,7 @@ Four teaching hours per week. Dates show provisional week ranges. Class times an
 
 The two courses receive separate grades. Preparation exercises assess individual implementation and experimental evidence. Project assessment covers application-specific integration, evaluation, reproducibility, and individual understanding; reused preparation work is not graded twice.
 
-**Theory course:** four individual assignments (A–D). Submit code, results and an explanation of your findings. The weight of each assignment will be announced separately.
+**Theory course:** three individual assignments (A–C) make up 100% of the grade. Submit code, results and an explanation of your findings. The weight of each assignment will be announced separately.
 
 **Project course:** system implementation 25%; evaluation and failure analysis 25%; engineering and reproducibility 15%; individual defense and live modification 35%.
 

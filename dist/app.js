@@ -1,4 +1,4 @@
-import { lessons, tracks, resources, preparations, projectRequirements, milestones } from './content.js?v=spring-2027-7';
+import { lessons, tracks, resources, preparations, projectRequirements, milestones } from './content.js?v=spring-2027-8';
 import { lectureSlot, weekRange, weekTopics, dateNote } from './schedule.js?v=spring-2027-2';
 import { attentionWeights, attentionExamples } from './attention.js';
 
@@ -92,6 +92,7 @@ $('#next-lesson').addEventListener('click', () => { if (currentLesson < lessons.
 renderLessons();
 
 $('#teaching-allocation').textContent = Object.values(tracks).map(track => `${track.label} ${track.hours}h`).join(' · ');
+$('#graded-assignments').innerHTML = preparations.map(item => `<li>${item.id}. ${item.title}</li>`).join('');
 $('#preparation-list').innerHTML = preparations.map(item => `<li><strong>${item.id}. ${item.title}</strong> <span class="section-note">Lessons ${padded(item.lessons[0])}–${padded(item.lessons.at(-1))}</span><p>${item.deliverable}</p><p class="section-note">Course-design connection: ${item.projectUse}</p></li>`).join('');
 $('#course-design-requirements').innerHTML = projectRequirements.map(item => `<li>${item}</li>`).join('');
 $('#course-design-schedule').innerHTML = milestones.map(([week, title, description]) => `<li>

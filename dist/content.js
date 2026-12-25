@@ -54,51 +54,43 @@ export const resources = [
 export const preparations = [
   {
     "id": "A",
-    "title": "Foundations and attention",
+    "title": "Transformer fundamentals",
     "lessons": [
       1,
       2,
       3,
       4
     ],
-    "deliverable": "A training-loop check, tensor-shape annotations, hand-calculated attention and tests for causal masking.",
-    "projectUse": "Model reasoning, component checks, and evaluation discipline."
+    "deliverable": "Check one training step, calculate attention by hand and test your Transformer block. Change the last token and show whether earlier outputs change with and without a causal mask.",
+    "projectUse": "Turn your checks into acceptance tests for the project baseline."
   },
   {
     "id": "B",
-    "title": "One block, text and images",
+    "title": "Language and vision models",
     "lessons": [
       5,
       6,
       7,
       8,
-      9
+      9,
+      10
     ],
-    "deliverable": "Use the same block for next-token prediction and image classification. Compare the targets and masks. Include the Lesson 7 weight-space result and explain what changes during pre-training, post-training and prompting.",
-    "projectUse": "Architecture explanations and informed choices about model inputs and context."
+    "deliverable": "Reuse your block for next-token prediction and image classification. Compare the inputs, masks and losses. Include your Lesson 7 induction-head reproduction and one worked denoising step to contrast diffusion with autoregressive generation.",
+    "projectUse": "Use your comparison to justify which model should handle each input."
   },
   {
     "id": "C",
-    "title": "Visual evidence and inference",
+    "title": "Multimodal agent and evaluation",
     "lessons": [
-      10,
       11,
-      12
-    ],
-    "deliverable": "A short AR and diffusion comparison, image–text retrieval results and a visual question-answering check. Compare accuracy, latency and token costs on the same examples.",
-    "projectUse": "Choose evidence tools and select an inference budget based on observed errors."
-  },
-  {
-    "id": "D",
-    "title": "Build and evaluate an agent",
-    "lessons": [
+      12,
       13,
       14,
       15,
       16
     ],
-    "deliverable": "A two-tool controller, source-linked observations, stop rules, success and failure traces and a baseline comparison.",
-    "projectUse": "A controller and evaluation harness ready for application-specific integration."
+    "deliverable": "Connect text retrieval and image inspection to an agent with input checks and stop rules. Compare it with direct answers on the same cases. Report success, evidence support, latency and token use. Show one success and one failure, then fix and retest the failure.",
+    "projectUse": "Reuse the tool interfaces, evidence checks and regression tests in your team application."
   }
 ];
 
@@ -331,7 +323,7 @@ export const lessons = [
       "diffusion",
       "dit"
     ],
-    "preparation": "C",
+    "preparation": "B",
     "projectUse": "Label generated illustrations separately from observed images when checking evidence.",
     "guide": "autoregression-and-diffusion",
     "buildsOn": [
@@ -403,7 +395,7 @@ export const lessons = [
       "react",
       "hf-agents"
     ],
-    "preparation": "D",
+    "preparation": "C",
     "projectUse": "Reuse the controller and replace the example tools with application-specific functions.",
     "guide": "llm-agents",
     "buildsOn": [
@@ -428,7 +420,7 @@ export const lessons = [
       "rag",
       "clip"
     ],
-    "preparation": "D",
+    "preparation": "C",
     "projectUse": "Cite a passage or an observed image region for each important claim.",
     "guide": "llm-agents",
     "buildsOn": [
@@ -452,7 +444,7 @@ export const lessons = [
       "react",
       "effective-agents"
     ],
-    "preparation": "D",
+    "preparation": "C",
     "projectUse": "Test recovery without allowing retrieved content to override the controller’s rules.",
     "guide": "llm-agents",
     "buildsOn": [
@@ -476,7 +468,7 @@ export const lessons = [
       "effective-agents",
       "react"
     ],
-    "preparation": "D",
+    "preparation": "C",
     "projectUse": "Carry the cases and evaluation method into the project. The project grade covers new integration and evaluation work.",
     "guide": "llm-agents",
     "buildsOn": [
